@@ -1,0 +1,619 @@
+"Suite","ID","Title","Priority","Type","Precondition","Steps","Test Data","Expected Result"
+"User Login & Registration","TC-LOGIN-001","Successful login with valid username, password and correct captcha","High","Positive","A registered active user account exists (username: rail_user01, password: Train@12951). User is on the Login page and a captcha is displayed.","1. Open the Indian Railway application login page.
+2. Enter 'rail_user01' in the Username field.
+3. Enter 'Train@12951' in the Password field.
+4. Read the displayed captcha and type the exact characters into the Captcha field.
+5. Click the Login button.","Username: rail_user01, Password: Train@12951, Captcha: as shown on screen","User is authenticated and redirected to the home/dashboard (train search) page. A logged-in indicator such as 'Welcome, rail_user01' / Logout option is visible. No error message is shown."
+"User Login & Registration","TC-LOGIN-002","Login fails with valid username but incorrect password","High","Negative","A registered active user account exists (username: rail_user01). User is on the Login page with a valid captcha displayed.","1. Open the login page.
+2. Enter 'rail_user01' in the Username field.
+3. Enter 'WrongPass@99' in the Password field.
+4. Enter the correct captcha value.
+5. Click the Login button.","Username: rail_user01, Password: WrongPass@99, Captcha: as shown on screen","Login is rejected and user remains on the login page. A generic error message such as 'Invalid username or password' is displayed (message must NOT reveal which field was wrong). A fresh captcha is generated."
+"User Login & Registration","TC-LOGIN-003","Login fails with unregistered / non-existent username","Medium","Negative","User is on the Login page with a valid captcha displayed. No account exists for 'ghost_user_999'.","1. Open the login page.
+2. Enter 'ghost_user_999' in the Username field.
+3. Enter 'AnyPass@12' in the Password field.
+4. Enter the correct captcha value.
+5. Click the Login button.","Username: ghost_user_999, Password: AnyPass@12, Captcha: as shown on screen","Login is rejected. A generic error 'Invalid username or password' is displayed without disclosing that the username does not exist. User stays on the login page."
+"User Login & Registration","TC-LOGIN-004","Login rejected when mandatory fields are left blank","Medium","Negative","User is on the Login page.","1. Open the login page.
+2. Leave Username, Password and Captcha fields empty.
+3. Click the Login button.","Username: (blank), Password: (blank), Captcha: (blank)","No authentication attempt is made. Inline validation errors appear for each required field (e.g. 'Username is required', 'Password is required', 'Captcha is required'). Focus moves to the first invalid field."
+"User Login & Registration","TC-LOGIN-005","Login fails with incorrect captcha even when credentials are valid","High","Negative","A registered active user account exists (username: rail_user01, password: Train@12951). User is on the Login page with a captcha displayed.","1. Open the login page.
+2. Enter 'rail_user01' in the Username field.
+3. Enter 'Train@12951' in the Password field.
+4. Type an incorrect value 'ZZZZZ' in the Captcha field.
+5. Click the Login button.","Username: rail_user01, Password: Train@12951, Captcha: ZZZZZ (deliberately wrong)","Login is blocked with message 'Invalid captcha, please try again'. A new captcha image is regenerated and the Captcha field is cleared. User is not logged in."
+"User Login & Registration","TC-LOGIN-006","Captcha refresh/reload generates a new challenge","Low","UI/Usability","User is on the Login page and a captcha with a visible refresh/reload icon is displayed.","1. Open the login page and note the current captcha characters.
+2. Click the captcha refresh/reload icon.
+3. Observe the newly displayed captcha.","N/A","A new, different captcha image/characters are displayed, the previous captcha becomes invalid, and the Captcha input field is cleared. The captcha remains legible and readable."
+"User Login & Registration","TC-LOGIN-007","Account lockout after repeated failed login attempts","High","Security","A registered active user account exists (username: rail_user01). Lockout policy is 5 consecutive failed attempts. User is on the Login page.","1. Open the login page.
+2. Enter username 'rail_user01', an incorrect password and the correct captcha, then click Login.
+3. Repeat the incorrect-password login attempt four more times (5 failures total), entering a correct captcha each time.
+4. On the 6th attempt enter username 'rail_user01', the CORRECT password 'Train@12951' and correct captcha, then click Login.","Username: rail_user01, Password: WrongPass@1..WrongPass@5 (five wrong passwords), Captcha: correct each time","After the 5th failed attempt the account is locked and a message such as 'Account locked due to multiple failed attempts. Try again after 30 minutes or reset your password' is shown. The 6th attempt with correct credentials is still refused while the lockout window is active."
+"User Login & Registration","TC-LOGIN-008","Password field masks input and provides show/hide toggle","Low","UI/Usability","User is on the Login page.","1. Open the login page.
+2. Type 'Train@12951' into the Password field and observe how it is rendered.
+3. Click the show/hide (eye) toggle next to the Password field, if present.
+4. Click the toggle again to hide the password.","Password: Train@12951","By default the password is masked (dots/asterisks) and not readable. Toggling 'show' reveals the plain-text password; toggling again re-masks it. The password is never pre-filled or exposed in page source as plain text."
+"User Login & Registration","TC-LOGIN-009","Login input rejects/neutralizes SQL injection attempt","High","Security","User is on the Login page with a valid captcha displayed.","1. Open the login page.
+2. Enter the string admin' OR '1'='1 in the Username field.
+3. Enter the string ' OR '1'='1 in the Password field.
+4. Enter the correct captcha value.
+5. Click the Login button.","Username: admin' OR '1'='1, Password: ' OR '1'='1, Captcha: as shown on screen","Authentication fails with the generic 'Invalid username or password' message. The injection does NOT grant access, no database/server error or stack trace is exposed, and the application remains stable."
+"User Login & Registration","TC-LOGIN-010","Successful new user registration with valid details","High","Positive","User is on the Registration/Sign-up page. The username 'rail_newuser26' and email 'rail.newuser26@example.com' are not already registered.","1. Open the Registration page.
+2. Enter 'rail_newuser26' in the Username field.
+3. Enter 'Rajdhani@2024' in the Password field and the same value in Confirm Password.
+4. Enter 'rail.newuser26@example.com' in the Email field.
+5. Enter '9876543210' in the Mobile Number field.
+6. Enter the correct captcha (if shown) and accept terms/conditions if required.
+7. Click the Register/Sign-up button.","Username: rail_newuser26, Password: Rajdhani@2024, Confirm Password: Rajdhani@2024, Email: rail.newuser26@example.com, Mobile: 9876543210","The account is created and a success confirmation is shown (e.g. 'Registration successful, please verify your email / login'). The new credentials can subsequently be used to log in via TC-LOGIN-001 flow."
+"User Login & Registration","TC-LOGIN-011","Registration blocked when username or email already exists","High","Negative","An account already exists with username 'rail_user01' and email 'rail.user01@example.com'. User is on the Registration page.","1. Open the Registration page.
+2. Enter the already-registered username 'rail_user01'.
+3. Enter a valid password 'Howrah@2024' and confirm it.
+4. Enter the already-registered email 'rail.user01@example.com'.
+5. Enter mobile '9123456780' and complete captcha if present.
+6. Click the Register button.","Username: rail_user01, Password: Howrah@2024, Confirm Password: Howrah@2024, Email: rail.user01@example.com, Mobile: 9123456780","Registration is rejected with a clear message such as 'Username already taken' and/or 'Email already registered'. No duplicate account is created and the user remains on the Registration page with entered values preserved (except passwords)."
+"User Login & Registration","TC-LOGIN-012","Registration validates password policy, confirm-password match, email and mobile format (boundary)","Medium","Boundary","User is on the Registration page.","1. Open the Registration page.
+2. Case A: enter a weak password 'abc' meeting none of the complexity rules and submit; observe validation.
+3. Case B: enter Password 'Rajdhani@2024' and Confirm Password 'Rajdhani@2025' and submit; observe validation.
+4. Case C: enter an invalid email 'invalid-email' and submit; observe validation.
+5. Case D: enter mobile '98765' (5 digits) then '98765432109' (11 digits) and submit each; observe validation.","Case A Password: abc (too short/weak); Case B Password: Rajdhani@2024 with Confirm: Rajdhani@2025 (mismatch); Case C Email: invalid-email (no @/domain); Case D Mobile: 98765 (less than 10 digits) and 98765432109 (more than 10 digits)","Each invalid input is rejected inline without creating an account: Case A shows a password-strength error (min length/complexity), Case B shows 'Passwords do not match', Case C shows 'Enter a valid email address', Case D shows 'Mobile number must be exactly 10 digits'. Only a value satisfying all rules allows submission."
+"User Login & Registration","TC-LOGIN-013","Forgot password flow sends reset link/OTP and allows password reset","High","Positive","A registered account exists with username 'rail_user01' and email 'rail.user01@example.com'. User is on the Login page.","1. On the login page click the 'Forgot Password?' link.
+2. Enter the registered email 'rail.user01@example.com' (or username) and submit the reset request.
+3. Open the reset link / enter the OTP delivered to the registered email/mobile.
+4. Enter new password 'Mumbai@2024' and confirm it, then submit.
+5. Return to the login page and log in with username 'rail_user01' and the new password 'Mumbai@2024' with correct captcha.","Registered email: rail.user01@example.com, New Password: Mumbai@2024","A reset link/OTP is sent to the registered contact with a confirmation message (e.g. 'Reset instructions sent'). The new password is accepted, the old password 'Train@12951' no longer works, and login succeeds with the new password."
+"User Login & Registration","TC-LOGIN-014","Logout ends session and back-button cannot restore authenticated pages (session handling)","High","Security","User 'rail_user01' is successfully logged in and on the train search/dashboard page.","1. While logged in, navigate to an authenticated page (e.g. booking/PNR 8524567890 details).
+2. Click the Logout option.
+3. After logout completes, click the browser Back button.
+4. Attempt to directly open a protected URL (e.g. the booking/PNR details page) by pasting its URL.","From Station: NDLS New Delhi, To Station: MMCT Mumbai Central, Train: 12951 Rajdhani, PNR context: 8524567890","Logout redirects to the login/home page and shows a logged-out state. Pressing Back or reopening the protected URL does NOT display cached authenticated content; the app redirects to the login page (session invalidated). No PNR/personal data is visible after logout."
+"Train Search","TC-SEARCH-001","Search trains with valid From/To stations, future date, class and quota","High","Positive","User is logged in to the Indian Railway application and is on the Train Search page. Current date is known (e.g. 26-Nov-2026).","1. Enter 'NDLS' in the From Station field and select 'NDLS - New Delhi' from the autocomplete list.
+2. Enter 'MMCT' in the To Station field and select 'MMCT - Mumbai Central' from the autocomplete list.
+3. Click the Journey Date field and pick 15-Dec-2026 from the calendar.
+4. Select Class = '3A' from the Class dropdown.
+5. Select Quota = 'General' from the Quota dropdown.
+6. Click the [Search Trains] button.","From=NDLS (New Delhi), To=MMCT (Mumbai Central), Journey Date=15-Dec-2026, Class=3A, Quota=General","The system validates all inputs and displays the train list for NDLS -> MMCT on 15-Dec-2026. Each train row (e.g. 12951 Rajdhani) shows train number/name, departure/arrival times, selected class 3A, an Availability status (Available/RAC/WL/Regret) and the corresponding Fare. No error message is shown."
+"Train Search","TC-SEARCH-002","Swap From and To stations using the swap control","High","Positive","User is on the Train Search page with From and To stations populated.","1. Enter From Station = 'NDLS - New Delhi'.
+2. Enter To Station = 'HWH - Howrah'.
+3. Note the current values in both fields.
+4. Click the swap (interchange) icon/button between the two station fields.
+5. Click the [Search Trains] button with a valid future journey date (e.g. 15-Dec-2026), Class=SL, Quota=General.","From=NDLS (New Delhi), To=HWH (Howrah)","After clicking swap, From Station becomes 'HWH - Howrah' and To Station becomes 'NDLS - New Delhi'. The search then returns trains for HWH -> NDLS on the selected date, confirming the swap took effect in the query direction."
+"Train Search","TC-SEARCH-003","Search with Journey Date equal to today's date (lower boundary)","High","Boundary","User is on the Train Search page. System date is 26-Nov-2026.","1. Enter From Station = 'NDLS - New Delhi'.
+2. Enter To Station = 'MMCT - Mumbai Central'.
+3. Open the Journey Date calendar and select today's date, 26-Nov-2026.
+4. Select Class = '2A' and Quota = 'General'.
+5. Click the [Search Trains] button.","From=NDLS, To=MMCT, Journey Date=26-Nov-2026 (today), Class=2A, Quota=General","Today is accepted as a valid journey date. The train list for 26-Nov-2026 is displayed. Trains whose departure time has already passed are either hidden or clearly marked as 'Departed', and only still-bookable trains show availability and fare."
+"Train Search","TC-SEARCH-004","Search with Journey Date exactly 120 days in the future (upper boundary, allowed)","High","Boundary","User is on the Train Search page. System date is 26-Nov-2026, so the 120th day ahead is 26-Mar-2027.","1. Enter From Station = 'HWH - Howrah'.
+2. Enter To Station = 'NDLS - New Delhi'.
+3. Open the Journey Date calendar and select the date exactly 120 days from today (26-Mar-2027).
+4. Select Class = 'SL' and Quota = 'General'.
+5. Click the [Search Trains] button.","From=HWH, To=NDLS, Journey Date=26-Mar-2027 (today+120), Class=SL, Quota=General","The date 120 days ahead is the last selectable/allowed date and is accepted. The train list for HWH -> NDLS on 26-Mar-2027 is displayed with availability and fare. No 'advance reservation period exceeded' error is shown."
+"Train Search","TC-SEARCH-005","Reject Journey Date beyond the 120-day advance reservation period","High","Negative","User is on the Train Search page. System date is 26-Nov-2026, so day 121 ahead is 27-Mar-2027.","1. Enter From Station = 'NDLS - New Delhi' and To Station = 'MMCT - Mumbai Central'.
+2. Open the Journey Date calendar and attempt to select a date 121 days from today (27-Mar-2027).
+3. If the calendar blocks selection, attempt to type/paste 27-Mar-2027 directly into the date field.
+4. Click the [Search Trains] button.","From=NDLS, To=MMCT, Journey Date=27-Mar-2027 (today+121), Class=3A, Quota=General","Dates beyond 120 days are not selectable in the calendar (greyed out/disabled). If entered via typing, the system rejects the search and displays a clear validation message such as 'Journey date cannot be more than 120 days in advance'. No train list is returned."
+"Train Search","TC-SEARCH-006","Reject Journey Date in the past","High","Negative","User is on the Train Search page. System date is 26-Nov-2026.","1. Enter From Station = 'NDLS - New Delhi' and To Station = 'HWH - Howrah'.
+2. Open the Journey Date calendar and attempt to select yesterday's date (25-Nov-2026).
+3. If the calendar disables past dates, attempt to type 25-Nov-2026 into the date field directly.
+4. Click the [Search Trains] button.","From=NDLS, To=HWH, Journey Date=25-Nov-2026 (yesterday), Class=SL, Quota=General","Past dates are disabled in the calendar and cannot be selected. If forced via typed input, the system blocks the search and shows a validation message such as 'Journey date cannot be in the past'. No search is executed and no train list is shown."
+"Train Search","TC-SEARCH-007","Reject search when Source station equals Destination station","High","Negative","User is on the Train Search page.","1. Enter From Station = 'NDLS - New Delhi'.
+2. Enter To Station = 'NDLS - New Delhi' (same as source).
+3. Select Journey Date = 15-Dec-2026, Class = 'SL', Quota = 'General'.
+4. Click the [Search Trains] button.","From=NDLS (New Delhi), To=NDLS (New Delhi), Journey Date=15-Dec-2026, Class=SL, Quota=General","The system prevents the search and displays a validation message such as 'Source and destination stations cannot be the same'. No train list is returned and the To Station (or From Station) field is highlighted as invalid."
+"Train Search","TC-SEARCH-008","No trains found for a valid but unserved route on the selected date","Medium","Negative","User is on the Train Search page. A valid station pair exists for which no train runs on the chosen date.","1. Enter From Station = 'NDLS - New Delhi'.
+2. Enter To Station = a valid station with no direct service on the date (e.g. 'KYQ - Kamakhya').
+3. Select Journey Date = 15-Dec-2026, Class = '1A', Quota = 'Tatkal'.
+4. Click the [Search Trains] button.","From=NDLS (New Delhi), To= KYQ (Kamakhya) with no direct train on 15-Dec-2026, Class=1A, Quota=Tatkal","The search completes without error and displays an informative empty-state message such as 'No trains found for the selected route and date'. The train list area is empty, and the user is optionally prompted to modify stations, date or class. No application error or blank screen appears."
+"Train Search","TC-SEARCH-009","Reject search when mandatory From station is empty","High","Negative","User is on the Train Search page.","1. Leave the From Station field empty.
+2. Enter To Station = 'MMCT - Mumbai Central'.
+3. Select Journey Date = 15-Dec-2026, Class = '3A', Quota = 'General'.
+4. Click the [Search Trains] button.","From=(blank), To=MMCT (Mumbai Central), Journey Date=15-Dec-2026, Class=3A, Quota=General","The search is not executed. The From Station field is highlighted and an inline validation message such as 'Please select a source station' is shown. Focus is set to the From Station field and no train list is returned."
+"Train Search","TC-SEARCH-010","Verify search results honour each selectable travel Class","Medium","Positive","User is on the Train Search page for a route served by multiple classes.","1. Enter From Station = 'NDLS - New Delhi' and To Station = 'MMCT - Mumbai Central'.
+2. Select Journey Date = 15-Dec-2026 and Quota = 'General'.
+3. Select Class = 'SL' and click [Search Trains]; note the fares and availability shown.
+4. Repeat the search changing Class to '3A', then '2A', '1A', 'CC', and '2S' in turn, clicking [Search Trains] each time.","From=NDLS, To=MMCT, Journey Date=15-Dec-2026, Class iterated over SL, 3A, 2A, 1A, CC, 2S, Quota=General","For each class, the result list shows availability and fare specific to that class. Fares differ appropriately per class (e.g. 1A > 2A > 3A > SL), and trains that do not offer the selected class are excluded or shown as 'Class not available'. The selected class remains reflected in the result header."
+"Train Search","TC-SEARCH-011","Search under Tatkal quota returns Tatkal-specific availability and fare","Medium","Positive","User is on the Train Search page. The chosen date falls within the Tatkal booking window rules of the application.","1. Enter From Station = 'NDLS - New Delhi' and To Station = 'MMCT - Mumbai Central'.
+2. Select Journey Date = 27-Nov-2026.
+3. Select Class = '3A'.
+4. Select Quota = 'Tatkal'.
+5. Click the [Search Trains] button.","From=NDLS, To=MMCT, Journey Date=27-Nov-2026 (next day), Class=3A, Quota=Tatkal","The train list shows only trains/classes that offer a Tatkal quota, with Tatkal availability status and the Tatkal fare (base fare plus Tatkal charge), clearly distinguished from the General quota fare. Trains without a Tatkal quota for 3A are not shown or are marked accordingly."
+"Train Search","TC-SEARCH-012","Station field autocomplete suggests stations by code and by name","Medium","UI/Usability","User is on the Train Search page.","1. Click the From Station field and type 'NDL'.
+2. Observe the autocomplete suggestion list.
+3. Clear the field and type 'Mumbai'.
+4. Observe the autocomplete suggestion list.
+5. Clear the field and type 'how' (partial name).
+6. Select a suggestion using keyboard arrow keys and Enter.","Partial inputs: 'NDL', 'Mumbai', 'how'","Typing 'NDL' suggests 'NDLS - New Delhi'; typing 'Mumbai' suggests stations including 'MMCT - Mumbai Central'; typing 'how' suggests 'HWH - Howrah'. Suggestions appear within a reasonable delay, match on both code and name (case-insensitive), are keyboard-navigable, and the selected value populates the field correctly."
+"Train Search","TC-SEARCH-013","Station input is sanitised against SQL injection / XSS payloads","High","Security","User is on the Train Search page.","1. Click the From Station field and type the SQL payload: NDLS'; DROP TABLE trains;-- .
+2. Click the [Search Trains] button and observe the behaviour.
+3. Clear the field and enter the XSS payload: <script>alert('xss')</script> .
+4. Click the [Search Trains] button and observe whether any script executes.
+5. Check the To Station field and result area for the same payloads.","From Station input = ""NDLS'; DROP TABLE trains;--"" and then ""<script>alert('xss')</script>""","The application treats the input as plain text. The SQL payload does not execute any database command (no error, no data loss) and the search either returns 'no matching station/no trains found' or a validation error such as 'Please select a valid station'. The XSS payload is not executed; no alert dialog appears and any echoed text is HTML-encoded. The application remains stable."
+"Train Search","TC-SEARCH-014","Reject free-typed station value that does not match any valid station","Medium","Negative","User is on the Train Search page.","1. Click the From Station field and type 'XYZ123' without selecting any autocomplete suggestion.
+2. Enter To Station = 'MMCT - Mumbai Central'.
+3. Select Journey Date = 15-Dec-2026, Class = 'SL', Quota = 'General'.
+4. Click the [Search Trains] button.","From Station free text = 'XYZ123' (no such station), To=MMCT, Journey Date=15-Dec-2026, Class=SL, Quota=General","The system does not accept the unmatched free-text value. It shows a validation message such as 'Please select a valid station from the list', highlights the From Station field, and does not execute the search or return any train list."
+"Seat Availability & Fare","TC-AVAIL-001","Display Available status and confirmed fare for a valid train search","High","Positive","User is logged in. At least one train (12951 Rajdhani) runs NDLS to MMCT on the selected date with confirmed seats in 3A.","1. Navigate to the Train Search page.
+2. Enter From Station = NDLS New Delhi.
+3. Enter To Station = MMCT Mumbai Central.
+4. Select Journey Date = 2026-12-10.
+5. Select Class = 3A.
+6. Select Quota = General.
+7. Click [Search Trains].
+8. Locate train 12951 Rajdhani in the result list and read its Availability status and Fare.","From=NDLS New Delhi, To=MMCT Mumbai Central, Journey Date=2026-12-10, Class=3A, Quota=General, Train=12951 Rajdhani","Train 12951 Rajdhani is listed. Availability status shows 'Available' with a numeric count (e.g. 'Available 24'). Fare is displayed as a positive INR amount for 3A General and matches the published fare for that class/quota/route."
+"Seat Availability & Fare","TC-AVAIL-002","RAC status is displayed with correct RAC position","High","Positive","User is logged in. A train on the route has RAC seats in the selected class on the chosen date.","1. Open the Train Search page.
+2. Enter From = NDLS New Delhi, To = HWH Howrah.
+3. Select Journey Date = 2026-12-12.
+4. Select Class = SL and Quota = General.
+5. Click [Search Trains].
+6. Find a train showing RAC and read the exact status text.","From=NDLS, To=HWH Howrah, Journey Date=2026-12-12, Class=SL, Quota=General, Train=12302 Howrah Rajdhani/any SL train","Availability status displays 'RAC' together with a position number (e.g. 'RAC 5'). The status is visually distinct from 'Available' and the fare for SL General is shown alongside."
+"Seat Availability & Fare","TC-AVAIL-003","Waiting List (WL) status shows waitlist number and type","High","Positive","User is logged in. A train on the route is waitlisted in the selected class on the chosen date.","1. Open the Train Search page.
+2. Enter From = NDLS, To = MMCT.
+3. Select Journey Date = 2026-12-15.
+4. Select Class = 2A and Quota = General.
+5. Click [Search Trains].
+6. Identify a train showing a waiting list status and read its exact text.","From=NDLS, To=MMCT, Journey Date=2026-12-15, Class=2A, Quota=General","Availability shows a waitlist status such as 'WL 12' (or 'GNWL 12'/'PQWL 8'). The waitlist number is a positive integer, the status is clearly labelled as waiting list, and the 2A General fare is still displayed."
+"Seat Availability & Fare","TC-AVAIL-004","Regret status is shown and booking is blocked when no seats/WL available","High","Negative","User is logged in. A train/quota combination on the route is fully exhausted (no seats, RAC or WL) on the chosen date, typically Tatkal.","1. Open the Train Search page.
+2. Enter From = NDLS, To = MMCT, Journey Date = 2026-12-10.
+3. Select Class = 3A and Quota = Tatkal.
+4. Click [Search Trains].
+5. Locate a train whose Tatkal quota is exhausted and attempt to proceed to book it.","From=NDLS, To=MMCT, Journey Date=2026-12-10, Class=3A, Quota=Tatkal","Availability status shows 'Regret / WL Closed' (or 'Regret'). The book/select action for that class is disabled or produces a message that booking is not possible, and no passenger-details page is opened."
+"Seat Availability & Fare","TC-AVAIL-005","Fare varies correctly across classes for the same train and quota","High","Positive","User is logged in. Train 12951 Rajdhani offers 3A, 2A and 1A on the chosen date.","1. Search NDLS to MMCT for 2026-12-10 with Quota = General and Class = 3A; note the 12951 fare.
+2. Repeat the search changing only Class to 2A; note the fare.
+3. Repeat the search changing only Class to 1A; note the fare.
+4. Compare the three fares.","From=NDLS, To=MMCT, Journey Date=2026-12-10, Quota=General, Train=12951, Classes=3A/2A/1A","Each class shows a distinct fare. Fares strictly increase in the order 3A < 2A < 1A for the same train, quota and route, and each value is a positive INR amount."
+"Seat Availability & Fare","TC-AVAIL-006","Tatkal quota fare includes Tatkal premium over General fare","Medium","Positive","User is logged in. The train offers both General and Tatkal quota in the selected class on the chosen date.","1. Search NDLS to HWH for 2026-12-12, Class = 3A, Quota = General; note the fare for the target train.
+2. Repeat the same search changing only Quota to Tatkal; note the fare.
+3. Compare the two fares.","From=NDLS, To=HWH, Journey Date=2026-12-12, Class=3A, Quota=General then Tatkal","The Tatkal fare is higher than the General fare for the same train/class/route, reflecting the Tatkal charge, and the fare breakup (if shown) lists the Tatkal premium."
+"Seat Availability & Fare","TC-AVAIL-007","Dynamic/flexi fare increases as availability drops on flexi-fare trains","Medium","Positive","User is logged in. Train 12951 Rajdhani is a flexi/dynamic-fare train; availability differs between two dates.","1. Search NDLS to MMCT for Date B (2026-12-28), Class = 3A, Quota = General; note 12951 availability count and fare.
+2. Search the same route for Date A (2026-12-10) where availability is lower; note 12951 availability count and fare.
+3. Compare fares relative to the availability on each date.","Train=12951, From=NDLS, To=MMCT, Class=3A, Quota=General, Date A=2026-12-10 (low seats), Date B=2026-12-28 (high seats)","For the flexi-fare train, the fare on the lower-availability date is equal to or higher than on the high-availability date, demonstrating the dynamic/flexi fare tier. A flexi-fare indicator/label is displayed on the fare."
+"Seat Availability & Fare","TC-AVAIL-008","Child fare is applied for a passenger aged below the child-fare boundary","Medium","Positive","User is logged in and has selected an Available train; passenger-details page reachable.","1. Search and select an Available SL General train NDLS to HWH on 2026-12-12 and proceed to passenger details.
+2. Add Passenger 1: Name = Test Child, Age = 4, Gender = Male, no berth required.
+3. Add Passenger 2: Name = Test Child2, Age = 11, Gender = Female.
+4. Proceed to the fare/review screen and read the per-passenger fare.","Passenger Age=4 (no berth), Age=11 (child), Class=SL, Quota=General, Train selected for NDLS to HWH 2026-12-12","A reduced child fare is applied to passengers in the child age range (child concession reflected). The fare review shows child fare distinctly from adult fare, and the total fare equals the sum of the per-passenger fares."
+"Seat Availability & Fare","TC-AVAIL-009","Senior citizen concession fare is applied when concession checkbox is selected","Medium","Positive","User is logged in and has selected an Available train; passenger-details page reachable.","1. Search and select an Available 3A train (12951) NDLS to MMCT on 2026-12-10 and proceed to passenger details.
+2. Enter Passenger: Name = Senior Test, Age = 65, Gender = Male.
+3. Tick the Senior-citizen concession checkbox.
+4. Proceed to the fare/review screen and note the fare.
+5. Repeat the booking flow for the same passenger with the concession checkbox unchecked and compare.","Passenger Name=Senior Test, Age=65, Gender=Male, Senior-citizen concession checkbox=checked, Quota=Senior Citizen, Class=3A, Train=12951 NDLS-MMCT 2026-12-10","With the senior-citizen concession checked, the displayed fare is lower than the full adult fare by the applicable concession percentage. The concession is itemised in the fare breakup. Without the checkbox the full fare is charged."
+"Seat Availability & Fare","TC-AVAIL-010","Date-wise availability differs across consecutive journey dates","Medium","Positive","User is logged in. Train 12951 runs daily with different availability on consecutive dates.","1. Search NDLS to MMCT, Class = 2A, Quota = General for 2026-12-10; note 12951 availability.
+2. Change Journey Date to 2026-12-11 and search again; note availability.
+3. Change Journey Date to 2026-12-12 and search again; note availability.
+4. Compare the three availability values.","Train=12951, From=NDLS, To=MMCT, Class=2A, Quota=General, Dates=2026-12-10, 2026-12-11, 2026-12-12","Each date returns availability specific to that date (status/count may differ, e.g. Available 40, RAC 3, WL 9). The displayed availability always corresponds to the exact Journey Date selected."
+"Seat Availability & Fare","TC-AVAIL-011","Boundary: senior concession eligibility at exact qualifying age vs one year below","Medium","Boundary","User is logged in and on the passenger-details page for an Available train. Male senior eligibility = 60, Female = 58 (standard rules).","1. Select an Available train and open passenger details.
+2. For a 60-year-old Male, tick the senior-citizen concession checkbox and note whether concession fare is accepted.
+3. For a 59-year-old Male, attempt to tick the concession checkbox and proceed.
+4. For a 58-year-old Female, tick the concession checkbox and note the fare.
+5. For a 57-year-old Female, attempt to tick the concession checkbox and proceed.","Passenger A Age=60 Male, Passenger B Age=59 Male, Passenger C Age=58 Female, Passenger D Age=57 Female, concession checkbox toggled per passenger","Concession fare is granted at and above the qualifying age (Male 60, Female 58). Below the boundary (Male 59, Female 57) the concession is rejected or the checkbox is blocked/ignored and full fare is charged, with a clear message about age eligibility."
+"Seat Availability & Fare","TC-AVAIL-012","Boundary: child/infant fare cut-off at exact age boundaries (5 and 12)","Medium","Boundary","User is logged in and on the passenger-details page for an Available reserved-class train.","1. Select an Available SL General train and open passenger details.
+2. Add a passenger aged 4; note fare and whether a berth is offered.
+3. Add a passenger aged 5; note fare and berth handling.
+4. Add a passenger aged 11; note fare.
+5. Add a passenger aged 12; note fare.
+6. Review the fare screen for all four passengers.","Passenger ages 4, 5, 11, 12 years; Class=SL; Quota=General","Below 5 years: no/nominal fare and no berth. 5 to below 12 years: child fare applied (with or without berth per selection). 12 years and above: full adult fare. The fare transitions occur exactly at ages 5 and 12 with no off-by-one error."
+"Seat Availability & Fare","TC-AVAIL-013","Availability status and fare refresh correctly when search criteria change without stale data","Medium","UI/Usability","User is logged in and has performed a prior search.","1. Perform Search 1 (NDLS to MMCT, 3A, General, 2026-12-10) and observe the result list, statuses and fares.
+2. Without reloading, change To = HWH, Class = SL, Date = 2026-12-12 and click [Search Trains] again.
+3. Observe the updated result list, availability statuses and fares.
+4. Confirm the header/summary reflects the new route, class, quota and date.","Search 1: NDLS to MMCT 3A General 2026-12-10; Search 2: NDLS to HWH SL General 2026-12-12","The result list fully refreshes to the new criteria. No train, availability status or fare from Search 1 remains. Availability colour coding (Available/RAC/WL/Regret) and fares all correspond to Search 2's route/class/date."
+"Seat Availability & Fare","TC-AVAIL-014","Security: availability/fare query parameters cannot be tampered to show incorrect fare","High","Security","User is logged in. Tester can view and modify the availability/fare request (browser dev tools or proxy).","1. Perform a valid search NDLS to MMCT, 3A, General, 2026-12-10 and capture the availability/fare request and response.
+2. Modify the request to change the class or an embedded fare value (e.g. set fare to 1 or request 1A fare while booking 3A) and resend.
+3. Proceed toward the passenger-details and payment review screens.
+4. Compare the fare the server charges against the tampered value.","Legitimate request: Train=12951, Class=3A, Quota=General, Date=2026-12-10, Fare=server-computed; Tampered: Class/fare parameter altered to 1A price or Fare=1","The server re-computes and enforces the authoritative fare for the actual class/quota/date; the tampered fare value is ignored or the request is rejected with a validation/error response. The payment amount always equals the correct server-side fare, never the client-supplied tampered amount."
+"Passenger Details & Booking","TC-BOOK-001","Add a single valid adult passenger and proceed to book","High","Positive","User is logged in; a train has been searched (12951 Rajdhani, NDLS New Delhi to MMCT Mumbai Central, Class 3A, Quota General) and shows 'Available'; user is on the Passenger Details page.","1. Click 'Add Passenger'.
+2. Enter Passenger Name 'Rajesh Kumar'.
+3. Enter Age '34'.
+4. Select Gender 'Male'.
+5. Select Berth Preference 'Lower'.
+6. Select Nationality 'Indian'.
+7. Leave the Senior-citizen concession checkbox unchecked.
+8. Enter Mobile Number '9876543210' and Email 'rajesh.kumar@example.com' in the Contact section.
+9. Click 'Proceed to Payment'.","Passenger Name: Rajesh Kumar; Age: 34; Gender: Male; Berth Preference: Lower; Nationality: Indian; Senior-citizen concession: unchecked; Mobile: 9876543210; Email: rajesh.kumar@example.com","The passenger row is saved and displayed with all entered values. No validation error is shown. The application navigates to the Payment page and the fare for 1 adult passenger in 3A is displayed."
+"Passenger Details & Booking","TC-BOOK-002","Add multiple valid passengers (4 adults) in a single booking","High","Positive","User is logged in; train 12951 Rajdhani (NDLS to MMCT, Class 3A, General quota) shows 'Available'; user is on the Passenger Details page.","1. Click 'Add Passenger' and enter P1 (Anita Sharma, 29, Female, Lower, Indian).
+2. Click 'Add Passenger' and enter P2 (Vikram Singh, 41, Male, Upper, Indian).
+3. Click 'Add Passenger' and enter P3 (Meera Nair, 36, Female, Side Lower, Indian).
+4. Click 'Add Passenger' and enter P4 (Arjun Rao, 8, Male, No Preference, Indian).
+5. Enter Mobile '9123456780' and Email 'anita.sharma@example.com'.
+6. Click 'Proceed to Payment'.","P1: Anita Sharma/29/Female/Lower; P2: Vikram Singh/41/Male/Upper; P3: Meera Nair/36/Female/Side Lower; P4: Arjun Rao/8/Male/No Preference; Mobile: 9123456780; Email: anita.sharma@example.com","All four passenger rows are saved and listed with correct details. No error is shown. The Payment page opens showing the combined fare for 4 passengers in 3A."
+"Passenger Details & Booking","TC-BOOK-003","Add the maximum allowed 6 passengers under General quota (boundary)","High","Boundary","User is logged in; train 12951 Rajdhani (NDLS to MMCT, Class 3A, General quota) shows 'Available'; Passenger Details page open with no passengers added.","1. Add passenger 1 with valid details.
+2. Repeat 'Add Passenger' and enter valid details for passengers 2 through 6 (6 total).
+3. Observe the 'Add Passenger' control after the 6th passenger is added.
+4. Click 'Proceed to Payment'.","6 valid Indian adult/child passengers, ages 60,45,38,27,19,6, mixed genders and berth preferences","Exactly 6 passenger rows are accepted and listed. After the 6th passenger, the 'Add Passenger' control is disabled or hidden. Proceeding to Payment succeeds with fare computed for all 6 passengers."
+"Passenger Details & Booking","TC-BOOK-004","Attempt to add a 7th passenger beyond the maximum limit","High","Negative","User is logged in; 6 valid passengers have already been added under General quota for train 12951 (NDLS to MMCT, 3A).","1. With 6 passengers already added, attempt to click 'Add Passenger'.
+2. If a 7th input row appears, enter 'Sunita Patel', Age '33', Gender 'Female' and attempt to save.
+3. Observe the system response.","7th passenger: Sunita Patel/33/Female/Lower/Indian","The system prevents adding a 7th passenger. Either the 'Add Passenger' control is non-functional/disabled, or a validation message such as 'A maximum of 6 passengers are allowed per booking' is displayed. The passenger count remains 6."
+"Passenger Details & Booking","TC-BOOK-005","Reject passenger with empty mandatory Name field","High","Negative","User is logged in; train 12951 is selected and 'Available'; Passenger Details page open.","1. Click 'Add Passenger'.
+2. Leave the Passenger Name field blank.
+3. Enter Age '30', select Gender 'Male', Nationality 'Indian'.
+4. Click 'Proceed to Payment'.","Passenger Name: (blank); Age: 30; Gender: Male; Nationality: Indian","Booking is blocked. An inline validation error such as 'Passenger name is required' is shown against the Name field and focus is set to it. No navigation to the Payment page occurs."
+"Passenger Details & Booking","TC-BOOK-006","Reject passenger Name containing digits and special characters","Medium","Negative","User is logged in; train 12951 is selected and 'Available'; Passenger Details page open.","1. Click 'Add Passenger'.
+2. Enter Passenger Name 'Ra9esh@#$'.
+3. Enter Age '30', select Gender 'Male', Nationality 'Indian'.
+4. Attempt to save the passenger / click 'Proceed to Payment'.","Passenger Name: 'Ra9esh@#$'; Age: 30; Gender: Male; Nationality: Indian","The name is rejected. A validation message such as 'Name may contain only alphabets and spaces' is displayed and the passenger is not saved. Booking does not proceed."
+"Passenger Details & Booking","TC-BOOK-007","Reject invalid passenger Age (zero, negative, and above upper bound)","High","Boundary","User is logged in; train 12951 is selected and 'Available'; Passenger Details page open.","1. Click 'Add Passenger' and enter Name 'Test Passenger', Gender 'Male', Nationality 'Indian'.
+2. Enter Age '0' and attempt to save.
+3. Change Age to '-5' and attempt to save.
+4. Change Age to '126' and attempt to save.
+5. Change Age to 'ab' and attempt to save.","Age values to test: 0, -5, 126 (non-numeric 'ab' also); Name: Test Passenger; Gender: Male; Nationality: Indian","Each invalid age is rejected with a message such as 'Enter a valid age between 1 and 125'. Zero, negative, out-of-range and non-numeric values are all blocked and the passenger is not saved until a valid age is entered."
+"Passenger Details & Booking","TC-BOOK-008","Senior-citizen concession accepted for eligible age (boundary age 60)","Medium","Boundary","User is logged in; train 12951 (NDLS to MMCT, 3A) selected with Senior Citizen eligibility permitted; Passenger Details page open.","1. Click 'Add Passenger' and enter Name 'Ramdas Iyer', Age '60', Gender 'Male', Nationality 'Indian'.
+2. Check the Senior-citizen concession checkbox.
+3. Click 'Proceed to Payment'.
+4. Review the fare breakup on the Payment page.","Passenger Name: Ramdas Iyer; Age: 60; Gender: Male; Nationality: Indian; Senior-citizen concession: checked","The concession checkbox is accepted for age 60. The passenger is saved and the fare shown reflects the senior-citizen concession (reduced/annotated fare) for that passenger. Booking proceeds to Payment."
+"Passenger Details & Booking","TC-BOOK-009","Reject Senior-citizen concession for an ineligible (under-60) passenger","Medium","Negative","User is logged in; train 12951 selected and 'Available'; Passenger Details page open.","1. Click 'Add Passenger' and enter Name 'Neha Gupta', Age '45', Gender 'Female', Nationality 'Indian'.
+2. Check the Senior-citizen concession checkbox.
+3. Attempt to save / click 'Proceed to Payment'.","Passenger Name: Neha Gupta; Age: 45; Gender: Female; Nationality: Indian; Senior-citizen concession: checked","The system prevents applying the concession. Either the checkbox is auto-disabled/cleared for ages below the eligibility threshold (60 for men, 58 for women), or a validation message such as 'Senior-citizen concession not applicable for this age' is shown. No concession is applied to the fare."
+"Passenger Details & Booking","TC-BOOK-010","Add an infant (age under 5) with no berth allocated","Medium","Positive","User is logged in; train 12951 (NDLS to MMCT, 3A) selected and 'Available'; at least one adult passenger already added; Passenger Details page open.","1. Click 'Add Passenger' and enter Name 'Aarav Mehta', Age '2', Gender 'Male', Nationality 'Indian'.
+2. Observe the Berth Preference control for this passenger.
+3. Save the passenger and click 'Proceed to Payment'.
+4. Review the fare breakup.","Infant Name: Aarav Mehta; Age: 2; Gender: Male; Nationality: Indian","The infant is accepted. Berth Preference is disabled/not applicable (no berth allotted) for the infant. On the Payment page the infant is listed with zero or infant fare and the booking proceeds."
+"Passenger Details & Booking","TC-BOOK-011","Berth Preference options are relevant to the selected class (UI/usability)","Low","UI/Usability","User is logged in; train 12951 selected in Class 3A (then re-tested with CC/2S) and 'Available'; Passenger Details page open.","1. Add a passenger and open the Berth Preference dropdown while Class is 3A.
+2. Note the available options (Lower/Middle/Upper/Side Lower/Side Upper/No Preference).
+3. Go back and change the Class to CC (Chair Car), return to Passenger Details.
+4. Open the Berth Preference dropdown again for a passenger.","Class 3A vs Class CC; Passenger: generic valid adult","In 3A, berth options include Lower/Middle/Upper/Side Lower/Side Upper/No Preference. In a seating class (CC/2S), berth-preference options are either seat-type/Window/Aisle choices or the control is disabled — no sleeper berth options are offered for a seating class. Dropdown labels are readable and no options are duplicated."
+"Passenger Details & Booking","TC-BOOK-012","Non-Indian nationality passenger requires passport details","Medium","Negative","User is logged in; train 12951 (NDLS to MMCT, 3A) selected and 'Available'; Passenger Details page open.","1. Click 'Add Passenger' and enter Name 'John Smith', Age '40', Gender 'Male'.
+2. Change Nationality from 'Indian' to a non-Indian/foreign option.
+3. Observe whether a Passport Number / Country field appears.
+4. Leave the passport field blank and click 'Proceed to Payment'.
+5. Enter passport 'J1234567' and country, then click 'Proceed to Payment' again.","Passenger Name: John Smith; Age: 40; Gender: Male; Nationality: Other/Foreign; Passport: (left blank, then 'J1234567')","Selecting a non-Indian nationality reveals mandatory Passport Number and Country fields. Leaving passport blank blocks booking with a message such as 'Passport number is required for foreign nationals'. After entering a valid passport the passenger is saved and booking proceeds."
+"Passenger Details & Booking","TC-BOOK-013","Passenger Name field rejects script/SQL injection payloads (security)","High","Security","User is logged in; train 12951 selected and 'Available'; Passenger Details page open.","1. Click 'Add Passenger'.
+2. Enter Passenger Name '<script>alert(1)</script>', Age '30', Gender 'Male', Nationality 'Indian' and attempt to save.
+3. Clear the field and enter ""Robert'); DROP TABLE passengers;--"" and attempt to save.
+4. If any value is accepted, proceed to the booking summary and observe how the name renders.","Name payloads: '<script>alert(1)</script>' and ""Robert'); DROP TABLE passengers;--""; Age: 30; Gender: Male; Nationality: Indian","Both payloads are rejected by name validation (alphabets/spaces only) or are safely sanitized and escaped. No JavaScript alert executes, no SQL error or data loss occurs, and the booking/passenger data remains intact. The field never stores or renders executable markup."
+"Passenger Details & Booking","TC-BOOK-014","Confirm booking generates a valid 10-digit PNR after successful payment","High","Positive","User is logged in; train 12951 Rajdhani (NDLS to MMCT, 3A, General) shows 'Available'; two valid passengers added; valid contact details entered.","1. On the Passenger Details page with two valid passengers and contact details, click 'Proceed to Payment'.
+2. Select Payment Mode 'UPI'.
+3. Click 'Pay & Book' and complete the (test) payment successfully.
+4. Observe the Post-booking confirmation screen.","P1: Rajesh Kumar/34/Male/Lower; P2: Anita Sharma/29/Female/Upper; Mobile: 9876543210; Email: rajesh.kumar@example.com; Payment Mode: UPI; sample PNR format like 8524567890","A booking confirmation is shown with a unique 10-digit PNR (e.g., 8524567890), the train 12951, both passenger names with allotted berths/status (Available/RAC/WL as applicable), and the paid fare. The confirmation is retrievable and the PNR is exactly 10 numeric digits."
+"Payment","TC-PAY-001","Successful booking payment via UPI","High","Positive","User is logged in. A ticket for train 12951 Rajdhani (NDLS New Delhi to MMCT Mumbai Central, Class 3A, General quota) with one passenger has been selected and the booking is on the Payment page with a valid fare displayed (e.g. Rs 2,565). A UPI app/VPA with sufficient balance is available.","1. On the Payment page, verify the fare amount Rs 2,565 is displayed.
+2. Select Payment Mode = UPI.
+3. Enter the UPI VPA testuser@okhdfcbank in the UPI ID field.
+4. Click [Pay & Book].
+5. Approve the collect request in the UPI app within the allowed time.
+6. Wait for the payment gateway to return to the application.","Train 12951 Rajdhani, NDLS -> MMCT, Date 2026-12-10, Class 3A, Fare Rs 2,565, UPI VPA testuser@okhdfcbank","Payment is debited exactly once (Rs 2,565). The booking is confirmed, a 10-digit PNR Number (e.g. 8524567890) is generated and displayed, ticket status shows CNF/booked, and a booking confirmation is shown on screen and sent to the registered mobile/email."
+"Payment","TC-PAY-002","Successful booking payment via Credit/Debit Card","High","Positive","User is logged in with a booking for train 12301 Howrah Rajdhani (NDLS New Delhi to HWH Howrah, Class 2A, General quota) on the Payment page. A valid test card is available.","1. Select Payment Mode = Card.
+2. Enter card number 4111 1111 1111 1111.
+3. Enter expiry 08/29, CVV 123 and name AMIT SHARMA.
+4. Click [Pay & Book].
+5. Complete OTP/3D-Secure authentication on the bank page.
+6. Wait for return to the application.","Train 12301, NDLS -> HWH, Date 2026-12-15, Class 2A, Fare Rs 3,090, Card 4111 1111 1111 1111, Expiry 08/29, CVV 123, Name AMIT SHARMA","Card is charged exactly Rs 3,090 once, the booking is confirmed, a 10-digit PNR is generated and displayed, and the full card number is never shown (only last 4 digits, e.g. XXXX XXXX XXXX 1111) on the confirmation."
+"Payment","TC-PAY-003","Successful booking payment via Net Banking","High","Positive","User is logged in with a booking for train 12259 Sealdah Duronto (NDLS to SDAH, Class CC) on the Payment page. Valid net banking test credentials are available.","1. Select Payment Mode = Net Banking.
+2. Select bank HDFC Bank from the bank list.
+3. Click [Pay & Book].
+4. Log in on the bank net-banking page and authorize the payment of Rs 1,380.
+5. Wait for return to the application.","Train 12259, NDLS -> SDAH, Date 2026-12-20, Class CC, Fare Rs 1,380, Bank = HDFC Bank, net-banking test user","Rs 1,380 is debited once, the booking is confirmed with a 10-digit PNR generated and displayed, and ticket status reflects the confirmed/RAC/WL status returned by the reservation system."
+"Payment","TC-PAY-004","Successful booking payment via Wallet","Medium","Positive","User is logged in with a booking for train 12009 Shatabdi (MMCT to ADI, Class 2S) on the Payment page. A linked wallet with balance greater than the fare is available.","1. Select Payment Mode = Wallet.
+2. Confirm the linked wallet shows balance Rs 1,000.
+3. Click [Pay & Book].
+4. Authorize the wallet debit if prompted.
+5. Wait for return to the application.","Train 12009, MMCT -> ADI, Date 2026-12-05, Class 2S, Fare Rs 620, Wallet balance Rs 1,000","Rs 620 is debited from the wallet once, wallet balance updates to Rs 380, the booking is confirmed and a 10-digit PNR is displayed."
+"Payment","TC-PAY-005","Payment failure due to insufficient funds triggers booking rollback","High","Negative","User is logged in with a booking for train 12951 Rajdhani (NDLS -> MMCT, Class 1A) on the Payment page with a seat temporarily blocked. A card/wallet with insufficient balance is available.","1. Select Payment Mode = Wallet (balance Rs 100).
+2. Click [Pay & Book].
+3. Observe the gateway/wallet response for the Rs 4,420 charge.
+4. Return to the application.
+5. Re-run train search for the same train/class/date to check seat availability.","Train 12951, NDLS -> MMCT, Date 2026-12-10, Class 1A, Fare Rs 4,420, Wallet balance Rs 100","Payment is declined with a clear 'Payment failed - insufficient funds' message. No PNR is generated, no amount is debited, the blocked seat is released back to inventory (availability count restored), and the user is offered Retry Payment / choose another payment mode."
+"Payment","TC-PAY-006","Payment session timeout releases blocked seat and shows timeout message","High","Boundary","User is logged in with a booking for train 12301 Howrah Rajdhani (NDLS -> HWH, Class 3A) on the Payment page. The payment session has a defined timeout (e.g. 10 minutes / 600 seconds).","1. Note the payment timer start on the Payment page.
+2. Select Payment Mode = UPI and click [Pay & Book].
+3. Do not approve the collect request; let the timer reach and exceed the timeout limit (e.g. 601 seconds).
+4. Observe the application behavior at timeout.
+5. Re-check seat availability for the same train/class/date.","Train 12301, NDLS -> HWH, Date 2026-12-15, Class 3A, Fare Rs 2,310, Payment timeout 600s","At timeout the transaction is cancelled, a 'Payment session timed out' message is displayed, no PNR is created, no amount is captured, the blocked seat is released, and the user is returned to the booking/search flow to start again."
+"Payment","TC-PAY-007","Double-charge prevention on repeated [Pay & Book] clicks / page refresh","High","Negative","User is logged in with a booking for train 12951 Rajdhani (NDLS -> MMCT, Class 3A) on the Payment page with a valid card.","1. Select Payment Mode = Card and enter valid card details.
+2. Click [Pay & Book] and immediately click it again 2-3 times rapidly.
+3. During gateway processing, refresh the browser page / press browser Back and resubmit.
+4. Complete authentication once.
+5. Check the booking history and card/bank statement.","Train 12951, NDLS -> MMCT, Date 2026-12-10, Class 3A, Fare Rs 2,565, Card 4111 1111 1111 1111","Only a single transaction of Rs 2,565 is processed and only one PNR is generated. The [Pay & Book] button is disabled after the first click (or protected by an idempotency token), duplicate submissions are ignored, and the account is charged exactly once with no duplicate booking."
+"Payment","TC-PAY-008","Automatic refund when amount is debited but booking fails","High","Negative","User is logged in with a booking for train 12259 Duronto (NDLS -> SDAH, Class 2A). A scenario is set up (test/simulated) where the bank debits the amount but the reservation system fails to confirm the seat.","1. Select Payment Mode = UPI, enter VPA and click [Pay & Book].
+2. Approve the debit of Rs 2,090 in the UPI app so the amount is captured.
+3. Simulate/observe the reservation confirmation failing after the debit.
+4. Observe the application response.
+5. Check the booking status and refund status after the refund SLA window.","Train 12259, NDLS -> SDAH, Date 2026-12-20, Class 2A, Fare Rs 2,090, UPI VPA testuser@okicici","No PNR is confirmed; the application shows 'Booking failed, refund initiated' with a refund reference number. The debited Rs 2,090 is auto-refunded to the source account within the stated SLA, and no ticket is issued against the failed booking."
+"Payment","TC-PAY-009","Booking rollback and seat release when payment is cancelled/aborted by user","High","Negative","User is logged in with a booking for train 12951 Rajdhani (NDLS -> MMCT, Class 3A) on the Payment page with a seat temporarily blocked.","1. Select Payment Mode = Net Banking and click [Pay & Book].
+2. On the bank page, click Cancel / Abort the transaction (do not authorize).
+3. Return to the application.
+4. Observe the booking state and messaging.
+5. Re-run availability for the same train/class/date.","Train 12951, NDLS -> MMCT, Date 2026-12-10, Class 3A, Fare Rs 2,565, Payment Mode Net Banking","A 'Payment cancelled by user' message is shown, no amount is debited, no PNR is generated, the booking is rolled back fully, and the previously blocked seat is released back to availability."
+"Payment","TC-PAY-010","Card payment rejected for invalid/failed card number (Luhn/validation)","Medium","Negative","User is logged in with a booking for train 12009 Shatabdi (MMCT -> ADI, Class CC) on the Payment page.","1. Select Payment Mode = Card.
+2. Enter card number 1234 5678 9012 3456, expiry 08/29, CVV 123.
+3. Click [Pay & Book].","Train 12009, MMCT -> ADI, Date 2026-12-05, Class CC, Fare Rs 1,380, Invalid card 1234 5678 9012 3456","An inline validation / gateway error 'Invalid card number' is displayed, the transaction is not submitted for capture, no amount is debited, no PNR is generated, and the user remains on the Payment page to correct the details."
+"Payment","TC-PAY-011","Card expiry boundary validation (expired vs valid-same-month card)","Medium","Boundary","User is logged in with a booking for train 12301 Howrah Rajdhani (NDLS -> HWH, Class 3A) on the Payment page. Current month is November 2026.","1. Select Payment Mode = Card and enter card number 4111 1111 1111 1111, CVV 123.
+2. Enter expiry 10/26 (past month) and click [Pay & Book]; observe.
+3. Change expiry to 11/26 (current month) and attempt payment; observe.
+4. Change expiry to 12/26 (future month) and attempt payment; observe.","Train 12301, NDLS -> HWH, Date 2026-12-15, Class 3A, Fare Rs 2,310, Card 4111 1111 1111 1111, Expiry values 10/26 (expired), 11/26 (current month), 12/26 (future)","Expiry 10/26 is rejected with 'Card expired' and no charge. Current-month 11/26 is accepted as valid (not treated as expired). Future 12/26 is accepted. Only a successful attempt generates a PNR and a single debit."
+"Payment","TC-PAY-012","UI/usability of Payment page - mode selection, fare clarity and processing indicator","Medium","UI/Usability","User is logged in with a booking for train 12951 Rajdhani (NDLS -> MMCT, Class 3A) on the Payment page.","1. Verify all four Payment Modes (UPI, Card, Net Banking, Wallet) are visible and selectable.
+2. Verify the fare Rs 2,565 and journey summary (train, stations, date, class, passenger) are displayed before paying.
+3. Select each mode in turn and confirm the relevant input fields appear/hide correctly.
+4. Click [Pay & Book] and observe the UI during processing.
+5. Observe button state and any loading/progress indicator while the gateway responds.","Train 12951, NDLS -> MMCT, Date 2026-12-10, Class 3A, Fare Rs 2,565, Payment Modes UPI/Card/Net Banking/Wallet","All payment modes are selectable with correct conditional fields; fare and journey summary are clearly shown; on submit a loading/processing indicator is displayed and [Pay & Book] is disabled to prevent re-click; the page does not allow navigation that silently abandons an in-progress payment without warning."
+"Payment","TC-PAY-013","Security - payment data protection, masking and secure (HTTPS) transmission","High","Security","User is logged in with a booking for train 12301 Howrah Rajdhani (NDLS -> HWH, Class 2A) on the Payment page. Browser developer tools / network inspector available.","1. Confirm the Payment page and gateway URLs use HTTPS (valid TLS certificate).
+2. Enter card details and observe that the CVV field is masked and not retained after submission.
+3. Submit payment and inspect the network requests and page/local storage.
+4. After successful booking, revisit the confirmation/booking history and inspect how the card is shown.
+5. Attempt to navigate Back to the card form after payment and check if full card/CVV is pre-filled.","Train 12301, NDLS -> HWH, Date 2026-12-15, Class 2A, Fare Rs 3,090, Card 4111 1111 1111 1111, CVV 123","All payment traffic is over HTTPS; the full PAN and CVV are never stored in the DOM, local/session storage, logs, or responses; the card is masked to last 4 digits (XXXX XXXX XXXX 1111) and CVV is never displayed or re-populated; sensitive fields are not cached on Back navigation."
+"Payment","TC-PAY-014","UPI payment rejected for invalid VPA format","Medium","Negative","User is logged in with a booking for train 12259 Duronto (NDLS -> SDAH, Class 3A) on the Payment page.","1. Select Payment Mode = UPI.
+2. Enter an invalid UPI VPA 'testuser#okhdfc' in the UPI ID field.
+3. Click [Pay & Book].
+4. Also try an empty VPA and click [Pay & Book].","Train 12259, NDLS -> SDAH, Date 2026-12-20, Class 3A, Fare Rs 1,560, Invalid VPA 'testuser#okhdfc' (missing @, invalid char)","The invalid VPA is rejected with an inline 'Enter a valid UPI ID' validation message and no collect request is raised; empty VPA shows a required-field error. No amount is debited and no PNR is generated until a valid VPA is entered."
+"PNR Status & Enquiry","TC-PNR-001","Valid PNR status lookup returns confirmed booking details","High","Positive","A confirmed booking exists for PNR 8524567890 on train 12951 Rajdhani (NDLS to MMCT). User is on the PNR Status & Enquiry page.","1. Navigate to the PNR Status & Enquiry page.
+2. Enter PNR number 8524567890 in the PNR input field.
+3. Click the [Get Status] button.","PNR: 8524567890; Train: 12951 Rajdhani; From: NDLS New Delhi; To: MMCT Mumbai Central; Class: 3A; Quota: General","The PNR status page displays the 10-digit PNR 8524567890, train number/name 12951 Rajdhani, boarding station NDLS, destination MMCT, journey date, class 3A, quota General, and per-passenger current status 'CNF' with coach and berth number. No error is shown."
+"PNR Status & Enquiry","TC-PNR-002","PNR lookup for a waitlisted ticket shows WL position and booking status","High","Positive","A waitlisted booking exists for a valid 10-digit PNR on train 12951 Rajdhani. User is on the PNR Status & Enquiry page.","1. Navigate to the PNR Status & Enquiry page.
+2. Enter the waitlisted PNR 8524567891.
+3. Click [Get Status].","PNR: 8524567891; Booking status: WL 15; Current status: WL 9","Status page displays both Booking Status 'WL 15' and Current Status 'WL 9' for the passenger, clearly labelled, confirming waitlist movement from 15 to 9. Chart status shows 'Chart Not Prepared'."
+"PNR Status & Enquiry","TC-PNR-003","PNR status after chart preparation reflects final confirmed/RAC/WL and berth","High","Positive","Chart has been prepared for the train of the given PNR (journey within a few hours). User is on the PNR Status & Enquiry page.","1. Navigate to the PNR Status & Enquiry page.
+2. Enter PNR 8524567892.
+3. Click [Get Status].
+4. Observe the chart status indicator and per-passenger status.","PNR: 8524567892; Current status: CNF, Coach B2, Berth 34 (Lower)","Page shows 'Chart Prepared' indicator and the final allotted status CNF with Coach B2, Berth 34, Lower berth. The status is marked as final and no further movement message is shown."
+"PNR Status & Enquiry","TC-PNR-004","RAC ticket PNR lookup shows RAC number and shared-berth seat","Medium","Positive","An RAC booking exists for a valid 10-digit PNR. User is on the PNR Status & Enquiry page.","1. Navigate to the PNR Status & Enquiry page.
+2. Enter PNR 8524567893.
+3. Click [Get Status].","PNR: 8524567893; Current status: RAC 5; Coach S4, Seat 12","Status page displays Current Status 'RAC 5' with allotted Coach S4 and Seat 12, correctly indicating a Reservation Against Cancellation side-lower shared berth. Status label reads RAC, not CNF or WL."
+"PNR Status & Enquiry","TC-PNR-005","Short PNR (fewer than 10 digits) is rejected with validation error","High","Negative","User is on the PNR Status & Enquiry page.","1. Navigate to the PNR Status & Enquiry page.
+2. Enter 85245 in the PNR field.
+3. Click [Get Status].","PNR: 85245 (5 digits)","System does not perform a lookup and displays an inline validation message such as 'PNR must be a 10-digit number'. No status details are shown and no server request for status is issued."
+"PNR Status & Enquiry","TC-PNR-006","Non-existent but well-formed 10-digit PNR returns 'PNR not found'","High","Negative","PNR 0000000000 does not correspond to any booking. User is on the PNR Status & Enquiry page.","1. Navigate to the PNR Status & Enquiry page.
+2. Enter the valid-format but unused PNR 0000000000.
+3. Click [Get Status].","PNR: 0000000000","System displays a clear message such as 'PNR not found / Flushed PNR' and shows no passenger or train details. The message does not expose any internal/system or stack-trace information."
+"PNR Status & Enquiry","TC-PNR-007","Non-numeric and special-character input in PNR field is rejected","Medium","Negative","User is on the PNR Status & Enquiry page.","1. Navigate to the PNR Status & Enquiry page.
+2. Attempt to type 85ABCD@#90 into the PNR field.
+3. Click [Get Status] (if the field allowed any input).","PNR: 85ABCD@#90","The field either blocks non-numeric characters on entry or, on submit, shows a validation error 'Only digits are allowed in PNR'. No lookup is performed for the invalid value."
+"PNR Status & Enquiry","TC-PNR-008","Boundary: exactly 10 digits is accepted; 9 and 11 digits are rejected","High","Boundary","PNR 8524567890 is a valid existing booking. User is on the PNR Status & Enquiry page.","1. Enter 852456789 (9 digits) and click [Get Status]; note the result.
+2. Clear the field, enter 8524567890 (10 digits) and click [Get Status]; note the result.
+3. Clear the field, enter 85245678901 (11 digits) and click [Get Status]; note the result.","9 digits: 852456789; 10 digits: 8524567890; 11 digits: 85245678901","9-digit input is rejected with a length validation error; 10-digit input is accepted and returns valid status; 11-digit input is either truncated/blocked at 10 characters or rejected with a length validation error. Only the exact 10-digit case triggers a successful lookup."
+"PNR Status & Enquiry","TC-PNR-009","Empty PNR submission prompts required-field error","Medium","Negative","User is on the PNR Status & Enquiry page with the PNR field empty.","1. Navigate to the PNR Status & Enquiry page.
+2. Leave the PNR field empty.
+3. Click [Get Status].","PNR: (blank)","System displays a required-field message such as 'Please enter a PNR number', keeps focus on the PNR field, and performs no lookup."
+"PNR Status & Enquiry","TC-PNR-010","Train Running Status shows live/current position and delay for a running train","High","Positive","Train 12951 Rajdhani is scheduled/running on the queried date. User is on the Train Running Status tab of PNR Status & Enquiry.","1. Open the Train Running Status tab.
+2. Enter train number 12951 and select the journey/start date.
+3. Click [Get Running Status].","Train: 12951 Rajdhani; Date: current date; Route: NDLS to MMCT","Page lists stations along the NDLS-MMCT route with scheduled vs actual/expected arrival-departure times, highlights the last reported/current station, and shows the running delay (e.g. 'Running 15 min late' or 'On Time'). Data is for the selected date."
+"PNR Status & Enquiry","TC-PNR-011","Coach Position / layout displayed for a valid train number","Medium","Positive","Coach composition data exists for train 12951 Rajdhani. User is on the Coach Position tab.","1. Open the Coach Position tab of PNR Status & Enquiry.
+2. Enter train number 12951.
+3. Click [Get Coach Position].","Train: 12951 Rajdhani","A sequential coach layout is shown from engine to guard (e.g. ENG, A1, A2, B1...B5, PC, S1...S7, SLR) in the correct boarding order, enabling a passenger to locate their coach (e.g. B2) on the platform. Coach types match the classes offered for the train."
+"PNR Status & Enquiry","TC-PNR-012","Running status for an invalid/non-existent train number shows error","Medium","Negative","Train number 99999 does not exist. User is on the Train Running Status tab.","1. Open the Train Running Status tab.
+2. Enter train number 99999.
+3. Click [Get Running Status].","Train: 99999","System displays a message such as 'Train not found / Invalid train number' and shows no station schedule. No internal error details are exposed."
+"PNR Status & Enquiry","TC-PNR-013","PNR field does not expose other users' data via injection input (security)","High","Security","User is on the PNR Status & Enquiry page. Backend uses the PNR to query booking records.","1. Navigate to the PNR Status & Enquiry page.
+2. Enter the SQL-injection style string 8524567890' OR '1'='1 and click [Get Status].
+3. Clear the field, enter the XSS string <script>alert(1)</script> and click [Get Status].
+4. Observe server response and whether any script executes.","PNR inputs: 8524567890' OR '1'='1 ; <script>alert(1)</script>","Both inputs are rejected by validation (digits-only, 10-length) or safely sanitized; no booking records are returned for the injection string, no SQL error or stack trace is shown, and the XSS payload is rendered as inert text/escaped (no alert dialog, no script execution)."
+"PNR Status & Enquiry","TC-PNR-014","PNR Status page is responsive and controls are usable on mobile viewport","Low","UI/Usability","User opens the PNR Status & Enquiry page on a mobile-width viewport (approx 375px).","1. Open the PNR Status & Enquiry page at a 375px-wide viewport.
+2. Verify the PNR input field, [Get Status] button, and the tab labels (PNR Status, Train Running Status, Coach Position) are visible without horizontal scrolling.
+3. Enter PNR 8524567890 and tap [Get Status].
+4. Review the returned status layout.","Viewport: 375x812; PNR: 8524567890","All fields, buttons and tabs are fully visible and tappable with adequate spacing, no overlap or clipping. The numeric keypad is presented for the PNR field on mobile, and the returned passenger/train details reflow legibly into a single-column layout without truncation."
+"Ticket Cancellation & Refund","TC-CANCEL-001","Cancel a fully confirmed (CNF) ticket before chart preparation","High","Positive","User is logged in with a confirmed booking: PNR 8524567890, train 12951 Rajdhani, NDLS to MMCT, Class 3A, 2 passengers, status CNF/CNF, chart not prepared.","1. Navigate to Post-booking > My Bookings and open PNR 8524567890.
+2. Click the 'Cancel Ticket' action.
+3. Select both passengers for cancellation.
+4. Review the displayed cancellation charges and refund amount on the confirmation dialog.
+5. Click 'Confirm Cancellation'.","PNR 8524567890, Train 12951 Rajdhani, NDLS-MMCT, Class 3A, Fare per passenger INR 2050","Ticket is cancelled successfully; ticket status updates to 'CANCELLED'; a cancellation reference is generated; refund amount = total fare minus applicable cancellation charges (per confirmed-ticket rule) is shown and marked 'Refund initiated'; a confirmation email/SMS is triggered to the registered contact."
+"Ticket Cancellation & Refund","TC-CANCEL-002","Cancel a RAC ticket before chart preparation","High","Positive","User is logged in with a RAC booking: PNR 8524560011, train 12951 Rajdhani, NDLS to MMCT, Class 3A, status RAC, chart not prepared.","1. Open PNR 8524560011 from My Bookings.
+2. Verify the Availability status shows 'RAC'.
+3. Click 'Cancel Ticket' and select the passenger.
+4. Observe the RAC cancellation charge displayed.
+5. Click 'Confirm Cancellation'.","PNR 8524560011, Train 12951 Rajdhani, NDLS-MMCT, Class 3A, Fare INR 2050","RAC ticket is cancelled; status becomes 'CANCELLED'; the lower RAC cancellation charge (not the confirmed-ticket charge) is deducted; refund = fare minus RAC cancellation charge is initiated to the original payment mode."
+"Ticket Cancellation & Refund","TC-CANCEL-003","Cancel a fully waitlisted (WL) ticket before chart preparation","High","Positive","User is logged in with a WL booking: PNR 8524560022, train 12951 Rajdhani, NDLS to MMCT, Class SL, status WL 12, chart not prepared.","1. Open PNR 8524560022 from My Bookings.
+2. Confirm status shows 'WL 12'.
+3. Click 'Cancel Ticket' and select the passenger.
+4. Review the clerkage/WL cancellation charge shown.
+5. Click 'Confirm Cancellation'.","PNR 8524560022, Train 12951, NDLS-MMCT, Class SL, Fare INR 755","WL ticket is cancelled; status becomes 'CANCELLED'; only the minimal clerkage charge is deducted for the waitlisted ticket; refund = fare minus clerkage is initiated; refund amount is clearly higher (relative to fare) than for a confirmed ticket."
+"Ticket Cancellation & Refund","TC-CANCEL-004","Partial cancellation of one passenger from a multi-passenger confirmed ticket","High","Positive","User is logged in with PNR 8524560033 holding 3 confirmed passengers on train 12951 NDLS-MMCT Class 3A.","1. Open PNR 8524560033 from My Bookings.
+2. Click 'Cancel Ticket'.
+3. Select ONLY passenger 'Arjun Mehta' and leave the other two unselected.
+4. Review the refund computed for one passenger only.
+5. Click 'Confirm Cancellation'.","PNR 8524560033, Passengers: Rohan Mehta (34/M), Priya Mehta (31/F), Arjun Mehta (6/M); Fare INR 2050 each","Only Arjun Mehta is cancelled; the remaining two passengers retain valid CNF status on the same PNR; refund corresponds to one passenger's fare minus per-passenger cancellation charge; PNR remains active showing 2 travelling passengers."
+"Ticket Cancellation & Refund","TC-CANCEL-005","Verify cancellation charge slab for confirmed AC ticket cancelled 48+ hours before departure","High","Boundary","Confirmed PNR 8524560044 on train 12951 Rajdhani Class 2A; scheduled departure is exactly more than 48 hours away.","1. Open PNR 8524560044 and note the scheduled departure and current server time (> 48 hrs gap).
+2. Click 'Cancel Ticket' and select the passenger.
+3. Record the cancellation charge and refund amount displayed.
+4. Confirm the cancellation.","PNR 8524560044, Class 2A, Fare INR 2900, Departure 2026-12-01 16:55, Current time 2026-11-28 10:00","The flat cancellation charge applicable to the >48hr slab for AC class (e.g. INR 200 + applicable GST) is deducted; refund = fare minus this flat charge; the charge matches the published >48hr slab, not the percentage slabs used nearer to departure."
+"Ticket Cancellation & Refund","TC-CANCEL-006","Verify time-based cancellation charge for confirmed ticket cancelled between 12 and 48 hours before departure","High","Boundary","Confirmed PNR 8524560055 on train 12951 Class 3A; departure is between 12 and 48 hours from now.","1. Open PNR 8524560055 and verify the gap to departure falls in the 12-48 hr window.
+2. Click 'Cancel Ticket' and select the passenger.
+3. Record the cancellation charge and refund displayed.
+4. Confirm the cancellation.","PNR 8524560055, Class 3A, Fare INR 2050, Departure 2026-11-28 16:55, Current time 2026-11-27 10:00 (~31 hrs)","Cancellation charge is 25% of fare (subject to the minimum flat charge, whichever is higher); refund = fare minus 25%; the 25% slab is applied, confirming correct time-window boundary handling distinct from the >48hr and <12hr slabs."
+"Ticket Cancellation & Refund","TC-CANCEL-007","Verify 50% cancellation charge when confirmed ticket cancelled within 4 to 12 hours before departure","Medium","Boundary","Confirmed PNR 8524560066 on train 12951 Class 3A; departure is between 4 and 12 hours away.","1. Open PNR 8524560066 and verify the gap to departure is within 4-12 hrs.
+2. Click 'Cancel Ticket' and select the passenger.
+3. Record the cancellation charge and refund displayed.
+4. Confirm the cancellation.","PNR 8524560066, Class 3A, Fare INR 2050, Departure 2026-11-27 16:55, Current time 2026-11-27 08:00 (~9 hrs)","Cancellation charge is 50% of fare (subject to the applicable minimum); refund = fare minus 50%; the system applies the correct 4-12hr slab and not the 25% or regret rule."
+"Ticket Cancellation & Refund","TC-CANCEL-008","Reject cancellation of a confirmed ticket within the last 4 hours before departure","High","Negative","Confirmed PNR 8524560077 on train 12951 Class 3A; departure is less than 4 hours away and chart is prepared.","1. Open PNR 8524560077 and verify departure is within 4 hours and chart prepared.
+2. Attempt to click 'Cancel Ticket'.
+3. Observe the system response.","PNR 8524560077, Class 3A, Departure 2026-11-27 16:55, Current time 2026-11-27 14:00 (~3 hrs)","Online cancellation is not permitted for a confirmed ticket within 4 hours of departure; the 'Cancel Ticket' option is disabled or an error message is shown stating cancellation is not allowed; no refund is processed; user is optionally guided to file a TDR instead."
+"Ticket Cancellation & Refund","TC-CANCEL-009","File a TDR (Ticket Deposit Receipt) for a confirmed ticket when train is not boarded","Medium","Positive","Confirmed PNR 8524560088 on train 12951 NDLS-MMCT Class 3A; chart is prepared; passenger did not travel; within the permitted TDR filing window.","1. Open PNR 8524560088 from My Bookings.
+2. Select the 'File TDR' option.
+3. Choose the TDR reason 'Passenger not travelled' from the dropdown.
+4. Select the passenger(s) and submit the TDR request.
+5. Note the TDR reference number.","PNR 8524560088, Reason 'Passenger not travelled', Fare INR 2050","A TDR is filed successfully; a unique TDR reference number is generated; ticket status shows 'TDR Filed'; the request enters 'Under processing / Pending with Railways' state; no instant refund is credited, and the UI clearly indicates the refund is subject to railway approval."
+"Ticket Cancellation & Refund","TC-CANCEL-010","Verify refund is credited to the original payment mode and amount matches displayed value","High","Positive","A confirmed ticket PNR 8524560099 booked via UPI has just been cancelled with a known refund amount.","1. Cancel confirmed PNR 8524560099 and note the refund amount shown on the confirmation screen (INR 1850).
+2. Open Post-booking > Refund Status for the cancelled PNR.
+3. Verify the refund mode and the refund amount listed.
+4. Verify the refund reference/transaction id is displayed.","PNR 8524560099, Payment Mode UPI, Fare INR 2050, Cancellation charge INR 200, Expected refund INR 1850","Refund status shows amount INR 1850 (fare minus cancellation charge), refund routed back to the original UPI payment mode, a refund reference id is shown, and the displayed refund exactly matches the amount quoted at the time of cancellation."
+"Ticket Cancellation & Refund","TC-CANCEL-011","Prevent re-cancellation of an already cancelled ticket","Medium","Negative","PNR 8524560100 is already in 'CANCELLED' status.","1. Open PNR 8524560100 from My Bookings.
+2. Verify status shows 'CANCELLED'.
+3. Attempt to invoke 'Cancel Ticket' again (or re-submit the cancellation request).","PNR 8524560100, Status CANCELLED","The 'Cancel Ticket' action is unavailable/disabled for an already cancelled ticket; if forced, the system displays an error such as 'Ticket already cancelled'; no duplicate refund is generated and the refund amount is not credited twice."
+"Ticket Cancellation & Refund","TC-CANCEL-012","Block one user from cancelling another user's ticket (authorization / IDOR check)","High","Security","User A is logged in. PNR 8524560111 belongs to a different account (User B) and is a valid confirmed ticket.","1. Log in as User A.
+2. Attempt to open the cancellation URL/endpoint for PNR 8524560111 directly (e.g. by manipulating the PNR parameter).
+3. Attempt to submit a cancellation request for PNR 8524560111.","Logged-in user: userA; Target PNR 8524560111 (owned by userB)","The system denies access; an authorization error or 'PNR not found for this account' message is returned; the ticket of User B is NOT cancelled and no refund is initiated; the attempt is logged for audit."
+"Ticket Cancellation & Refund","TC-CANCEL-013","Usability: cancellation confirmation dialog clearly displays charge breakup and requires explicit confirmation","Medium","UI/Usability","User is logged in with confirmed PNR 8524560122 on train 12951 Class 2A.","1. Open PNR 8524560122 and click 'Cancel Ticket'.
+2. Observe the confirmation dialog layout: total fare, cancellation charge, GST, and net refund.
+3. Attempt to dismiss the dialog using 'Cancel'/close without confirming.
+4. Re-open and verify a distinct 'Confirm Cancellation' button must be clicked to proceed.","PNR 8524560122, Class 2A, Fare INR 2900","The confirmation dialog clearly itemises fare, cancellation charge, taxes and net refund before any irreversible action; closing/dismissing the dialog leaves the ticket unchanged (no accidental cancellation); cancellation proceeds only after explicit 'Confirm Cancellation', and refund figures are legible and consistent with the final refund."
+"Ticket Cancellation & Refund","TC-CANCEL-014","Auto-refund of fully waitlisted ticket that remains WL after chart preparation","Medium","Positive","PNR 8524560133 on train 12951 Class SL is fully waitlisted (WL) and remains WL after chart preparation; e-ticket booked online.","1. After chart preparation, open PNR 8524560133 from My Bookings.
+2. Verify the final status still shows 'WL' (not confirmed/RAC).
+3. Open Refund Status for this PNR.","PNR 8524560133, Class SL, Status WL after charting, Fare INR 755","A fully waitlisted e-ticket that stays WL after charting is automatically cancelled by the system; status shows 'CANCELLED (WL dropped)'; refund is auto-initiated for the full fare minus only the nominal clerkage charge, without the user needing to cancel manually or file a TDR."
+"Tatkal, Concession & Special Quota","TC-TATKAL-001","AC Tatkal booking window opens at 10:00 AM for AC classes","High","Positive","User is logged in. System clock set to 10:00:00 AM. A valid journey date of the next day (D+1) is selected for an AC class train 12951 Rajdhani (NDLS to MMCT). Berths available under Tatkal quota.","1. Navigate to Train Search page.
+2. Enter From Station 'NDLS', To Station 'MMCT', Journey Date = next day (D+1).
+3. Select Class = 3A and Quota = Tatkal.
+4. Click [Search Trains].
+5. Select train 12951 Rajdhani from the result list.
+6. Verify Availability status shows a Tatkal availability value (e.g., Available or RAC).
+7. Fill passenger details (Name, Age 34, Gender Male, Berth Preference Lower, Nationality Indian), Mobile (10-digit) and Email.
+8. Proceed to Payment, select Payment Mode = UPI and click [Pay & Book].","Train: 12951 Rajdhani Express; From: NDLS New Delhi; To: MMCT Mumbai Central; Journey Date: next day (D+1); Class: 3A; Quota: Tatkal; Time: 10:00 AM","Tatkal quota is bookable at 10:00 AM for AC class 3A. Booking is accepted, payment succeeds, and a confirmed/RAC ticket with a valid 10-digit PNR is generated and displayed."
+"Tatkal, Concession & Special Quota","TC-TATKAL-002","Non-AC (Sleeper) Tatkal booking window opens at 11:00 AM","High","Positive","User is logged in. System clock set to 11:00:00 AM. Journey date D+1 selected for a Sleeper-class train. Tatkal berths available.","1. Navigate to Train Search page.
+2. Enter From 'HWH', To 'NDLS', Journey Date = next day (D+1).
+3. Select Class = SL and Quota = Tatkal.
+4. Click [Search Trains] and select the SL train from results.
+5. Confirm Tatkal availability is shown for SL class.
+6. Fill passenger and contact details with valid data.
+7. Proceed to payment and click [Pay & Book].","Train: 12801 (HWH to NDLS); From: HWH Howrah; To: NDLS New Delhi; Journey Date: next day (D+1); Class: SL; Quota: Tatkal; Time: 11:00 AM","Sleeper-class Tatkal becomes bookable exactly at 11:00 AM. Booking completes and a valid 10-digit PNR is issued."
+"Tatkal, Concession & Special Quota","TC-TATKAL-003","Tatkal booking blocked before the window opens (AC before 10:00 AM)","High","Negative","User is logged in. System clock set to 09:59:00 AM. Journey date D+1 selected for AC class 2A train.","1. Navigate to Train Search page.
+2. Enter NDLS to MMCT, Journey Date = D+1, Class = 2A, Quota = Tatkal.
+3. Click [Search Trains] and select train 12951.
+4. Attempt to proceed to passenger details / booking before 10:00 AM.","Train: 12951 Rajdhani; From: NDLS; To: MMCT; Journey Date: D+1; Class: 2A; Quota: Tatkal; Time: 09:59 AM","System prevents Tatkal booking and displays a message such as 'Tatkal booking for AC classes opens at 10:00 AM'. No PNR is generated and the [Pay & Book] / proceed action is disabled or rejected."
+"Tatkal, Concession & Special Quota","TC-TATKAL-004","Tatkal allowed only one day in advance of journey date (boundary)","High","Boundary","User is logged in. Current date is D. Tatkal window is open (after 10:00 AM for AC).","1. Open Train Search, select Quota = Tatkal, Class = 3A, From NDLS, To MMCT.
+2. Set Journey Date = D+1 (next day) and click [Search Trains]; observe availability.
+3. Change Journey Date = D (today) and click [Search Trains]; observe result.
+4. Attempt to proceed to booking for the D (today) selection.","From: NDLS; To: MMCT; Class: 3A; Quota: Tatkal; Journey Dates tested: D (today) and D+1 (tomorrow)","Tatkal is offered for Journey Date D+1 (one day in advance, excluding journey date) and shows availability. For Journey Date D (same day), Tatkal quota is not offered/rejected with a validation message. Only D+1 proceeds to booking."
+"Tatkal, Concession & Special Quota","TC-TATKAL-005","Tatkal charges are added over base fare and displayed before payment","High","Positive","User is logged in. Tatkal window open. A 3A Tatkal berth is available on train 12951.","1. Search NDLS to MMCT, Class 3A, Quota Tatkal, Journey Date D+1.
+2. Select train 12951 and note the displayed base fare and total fare for General quota for comparison.
+3. Switch Quota to Tatkal and view the fare breakup on the fare/availability screen.
+4. Add one passenger and proceed to the payment summary.","Train: 12951; Class: 3A; Quota: Tatkal; 3A Tatkal charge: 30% of base fare, min Rs 300 / max Rs 400 per passenger; 1 passenger","The fare breakup clearly shows the Tatkal charge as a separate line (3A: 30% of base fare bounded between Rs 300 and Rs 400 per passenger). Total Tatkal fare = base fare + Tatkal charge + applicable reservation/GST, and is higher than the equivalent General-quota fare."
+"Tatkal, Concession & Special Quota","TC-TATKAL-006","Senior-citizen concession is NOT applicable under Tatkal quota","High","Negative","User is logged in. Tatkal window open. Passenger qualifies as senior citizen.","1. Search and select train 12951, Class 3A, Quota = Tatkal, Journey Date D+1.
+2. In Passenger details enter Name, Age = 65, Gender = Male, Nationality = Indian.
+3. Attempt to tick the Senior-citizen concession checkbox.
+4. Proceed to the fare/payment summary.","Passenger: Male, Age 65; Quota: Tatkal; Class: 3A; Train: 12951; Senior-citizen concession checkbox selected","No concession is applied. Either the Senior-citizen concession checkbox is disabled/ignored for Tatkal, or a message states 'Concession is not applicable on Tatkal tickets'. Full Tatkal fare (base + Tatkal charge) is charged."
+"Tatkal, Concession & Special Quota","TC-TATKAL-007","Senior-citizen concession applied for eligible male (General quota)","Medium","Positive","User is logged in. General quota booking. Concession scheme active.","1. Search HWH to NDLS, Class SL, Quota = General, Journey Date D+3.
+2. Select the train and add passenger: Name, Age = 60, Gender = Male, Nationality = Indian.
+3. Tick the Senior-citizen concession checkbox.
+4. Proceed to the fare summary.","Passenger: Male, Age 60; Quota: General; Class: SL; Train: 12801; Senior-citizen concession checkbox selected","Senior-citizen concession is granted (male 60+). The fare summary shows the base fare reduced by the applicable senior-citizen concession percentage, and the concession amount is shown as a separate line item."
+"Tatkal, Concession & Special Quota","TC-TATKAL-008","Senior-citizen eligibility age boundary (Male 60 / Female 58)","Medium","Boundary","User is logged in. General quota. Concession scheme active.","1. For a General-quota SL booking, add passenger Male Age = 59 and tick Senior-citizen concession; check fare.
+2. Change the same passenger to Male Age = 60 and re-check fare.
+3. Repeat with Female Age = 57 then Female Age = 58, each time ticking the concession.
+4. Observe whether concession is granted at each boundary.","Cases: Male Age 59 (ineligible), Male Age 60 (eligible); Female Age 57 (ineligible), Female Age 58 (eligible); Quota: General; Class: SL","Concession is rejected for Male 59 and Female 57 (with a message that the passenger is not eligible). Concession is granted for Male 60 and Female 58. The eligibility boundary is exactly Male>=60 and Female>=58."
+"Tatkal, Concession & Special Quota","TC-TATKAL-009","Ladies quota booking succeeds when all passengers are female","Medium","Positive","User is logged in. Ladies quota berths available in SL class.","1. Search HWH to NDLS, Class SL, Quota = Ladies, Journey Date D+2.
+2. Select the train and confirm Ladies-quota availability is shown.
+3. Add Passenger 1: Female, Age 30, and Passenger 2: Female, Age 6.
+4. Proceed to payment and click [Pay & Book].","Quota: Ladies; Class: SL; Train: 12801; Passengers: 2 female (Age 30, Age 6 female child)","Ladies quota booking is accepted for an all-female passenger group, berths are allotted from the Ladies quota, and a valid 10-digit PNR is generated."
+"Tatkal, Concession & Special Quota","TC-TATKAL-010","Ladies quota rejected when a male adult passenger is included","High","Negative","User is logged in. Ladies quota selected.","1. Select Quota = Ladies, Class = SL, search a valid train, Journey Date D+2.
+2. Add Passenger 1: Female, Age 28.
+3. Add Passenger 2: Male, Age 35.
+4. Attempt to proceed with the booking.","Quota: Ladies; Class: SL; Passengers: Female Age 28 + Male Age 35","System rejects the booking under Ladies quota with a validation message (e.g., 'Ladies quota is permitted only for female passengers; a male child above 5 years / male adult is not allowed'). No PNR is generated until the male adult is removed."
+"Tatkal, Concession & Special Quota","TC-TATKAL-011","Divyangjan (handicapped) concession applied with valid concession ID","Medium","Positive","User is logged in. Divyangjan quota/concession scheme active. User holds a valid Divyangjan concession certificate / UDID.","1. Start a General-quota SL booking for a valid train and Journey Date D+3.
+2. Add the passenger and select the Divyangjan concession option.
+3. Enter a valid Divyangjan concession ID / UDID number when prompted.
+4. Proceed to the fare summary.","Quota: General; Class: SL; Divyangjan concession selected; Valid UDID/concession ID provided; Passenger: Age 40","Divyangjan concession is accepted; the fare summary reflects the applicable Divyangjan concession discount on the base fare, with the concession shown as a separate line item, and booking proceeds."
+"Tatkal, Concession & Special Quota","TC-TATKAL-012","Premium Tatkal shows dynamic fare and disallows concession/refund","High","Positive","User is logged in. Premium Tatkal quota available for the selected train/class.","1. Search NDLS to MMCT, Class 3A, Quota = Premium Tatkal, Journey Date D+1.
+2. Select train 12951 and note the displayed fare.
+3. Refresh/re-query availability after some berths are booked and compare the displayed fare.
+4. Add passenger Male Age 65 and attempt to apply Senior-citizen concession.
+5. Review the cancellation/refund terms shown before [Pay & Book].","Quota: Premium Tatkal; Class: 3A; Train: 12951; Passenger: Male Age 65 attempting senior concession","Premium Tatkal fare is dynamic (increases as berths deplete) and no concession is allowed (senior-citizen checkbox ignored/disabled). The terms clearly state no refund on cancellation of confirmed Premium Tatkal tickets."
+"Tatkal, Concession & Special Quota","TC-TATKAL-013","No refund on cancellation of a CONFIRMED Tatkal ticket","High","Negative","User is logged in and holds a CONFIRMED Tatkal ticket (not WL).","1. Open Booked Tickets / PNR status and enter PNR 8524567890.
+2. Confirm the ticket status is Confirmed (CNF) under Tatkal quota.
+3. Initiate Cancellation for the confirmed Tatkal ticket.
+4. Review the refund amount shown on the cancellation confirmation.","PNR: 8524567890; Quota: Tatkal; Status: Confirmed (CNF); Class: 3A; Train: 12951","Cancellation is allowed but the refund amount is Rs 0 (no refund) for a confirmed Tatkal ticket, and a message states 'No refund on cancellation of confirmed Tatkal tickets'. Ticket status changes to Cancelled."
+"Tatkal, Concession & Special Quota","TC-TATKAL-014","Captcha is mandatory for Tatkal booking to block automated agents (security)","High","Security","User is on the Login/booking flow during the Tatkal window.","1. During the Tatkal window, start a Tatkal booking and reach the step requiring captcha.
+2. Submit with the Captcha field left blank and observe the result.
+3. Submit with an incorrect captcha value and observe the result.
+4. Attempt to bypass/replay the submission (e.g., resubmit the same request without re-solving captcha) via the form.
+5. Finally submit with the correct captcha value.","Username: valid user; Password: valid; Captcha: (a) blank, (b) incorrect value, (c) correct value; Quota: Tatkal","Booking is blocked for blank and incorrect captcha with a 'Please enter valid captcha' error, and a replayed/duplicate submission without a freshly solved captcha is rejected (captcha is single-use). Booking proceeds only with a correct, freshly validated captcha, preventing automated Tatkal booking."
+"Non-functional, UI & Security","TC-NFR-001","Mobile Number field accepts exactly 10 numeric digits (positive)","High","Positive","User is on the Passenger/Contact details page with a train selected (e.g. 12951 Rajdhani, NDLS to MMCT).","1. Navigate to the Contact section of the booking form.
+2. Click the Mobile Number field.
+3. Type '9876543210' (exactly 10 digits).
+4. Enter a valid Email 'traveller@example.com'.
+5. Click outside the field to trigger validation / proceed to Payment.","Mobile Number: 9876543210, Email: traveller@example.com","The Mobile Number field accepts all 10 digits, shows no validation error, and the form allows the user to proceed to the Payment step."
+"Non-functional, UI & Security","TC-NFR-002","Mobile Number field rejects non-numeric and alphabetic input (negative)","High","Negative","User is on the Passenger/Contact details page with a train selected.","1. Navigate to the Contact section.
+2. Click the Mobile Number field.
+3. Attempt to type '98ABCD@12#$'.
+4. Click outside the field or click [Pay & Book].","Mobile Number: 98ABCD@12#$","The field either blocks non-numeric characters on entry or displays an inline validation error such as 'Enter a valid 10-digit mobile number'; the booking cannot proceed to Payment until corrected."
+"Non-functional, UI & Security","TC-NFR-003","Mobile Number boundary validation for 9 and 11 digits (boundary)","High","Boundary","User is on the Contact details page with a train selected.","1. Enter '987654321' (9 digits) in the Mobile Number field and move focus away.
+2. Clear the field and enter '98765432100' (11 digits) and move focus away.
+3. Clear the field and enter '0987654321' (10 digits starting with 0) and move focus away.","Below boundary: 987654321 (9 digits); Above boundary: 98765432100 (11 digits); Leading zero: 0987654321","9-digit input is rejected with a 'must be 10 digits' error; 11-digit input is either truncated to 10 or rejected with an error; a number starting with 0 (invalid Indian mobile) is rejected. In every invalid case the form blocks progression to Payment."
+"Non-functional, UI & Security","TC-NFR-004","Email field format validation for malformed addresses (negative/boundary)","High","Negative","User is on the Contact details page with a train selected.","1. Enter 'plainaddress' in the Email field and move focus away; note the result.
+2. Repeat with 'user@@example.com', 'user@.com', 'user@example', and 'user name@example.com'.
+3. Finally enter 'user.name+tag@example.co.in' and move focus away.","plainaddress, user@@example.com, user@.com, user@example, user name@example.com, valid: user.name+tag@example.co.in","All malformed entries trigger an inline error such as 'Enter a valid email address' and block progression; the well-formed address 'user.name+tag@example.co.in' is accepted without error."
+"Non-functional, UI & Security","TC-NFR-005","SQL injection attempt on Login Username/Password is neutralized (security)","High","Security","Application login page is reachable; a monitored test environment is used.","1. Open the Login page.
+2. Enter Username: admin' OR '1'='1
+3. Enter Password: ' OR '1'='1' --
+4. Enter the correct Captcha value shown.
+5. Click [Login] and observe the response.
+6. Check application logs/DB (if accessible) for errors.","Username: admin' OR '1'='1, Password: ' OR '1'='1' --, Captcha: as displayed","Login is denied with a generic 'Invalid username or password' message. No authentication bypass occurs, no SQL error or stack trace is exposed to the UI, and the input is treated as literal data (parameterized), not executed as SQL."
+"Non-functional, UI & Security","TC-NFR-006","Stored/Reflected XSS attempt on Passenger Name is sanitized (security)","High","Security","User is logged in and on the Passenger details page with a train selected.","1. In the Passenger Name field, enter <script>alert('XSS')</script>.
+2. Fill remaining mandatory passenger fields (Age 30, Gender Male, Nationality Indian).
+3. Proceed to the review/confirmation screen where the passenger name is rendered.
+4. Observe whether any script executes and inspect the rendered HTML source.","Passenger Name: <script>alert('XSS')</script>, Berth Preference: Lower","No JavaScript alert is executed. The input is either rejected by validation or rendered as inert, HTML-escaped text (&lt;script&gt;...) on the review screen and in the ticket/PNR summary; no code runs in the browser."
+"Non-functional, UI & Security","TC-NFR-007","All pages are served over HTTPS with a valid certificate (security)","High","Security","A modern browser with developer tools is available.","1. Load the Login page and inspect the address bar and certificate (padlock) details.
+2. Navigate through Train search, Passenger details, and Payment pages checking the protocol on each.
+3. Manually request the site using http:// (instead of https://) in the address bar.
+4. Open browser dev tools Security/Network tab and check for mixed-content warnings.","URLs for Login, Train search, Payment, and PNR status pages; HTTP variant of the base URL","Every page (especially Login and Payment) loads over HTTPS with a valid, trusted, non-expired certificate; an http:// request is automatically redirected (HTTP 301/302) to https://; no mixed-content or insecure-resource warnings appear."
+"Non-functional, UI & Security","TC-NFR-008","Session times out after the configured inactivity period (security)","Medium","Security","User is logged in with a valid session; the inactivity timeout policy (e.g. 10 minutes) is known.","1. Log in successfully and open the Train search page.
+2. Leave the application completely idle for longer than the configured timeout period.
+3. After the timeout elapses, attempt an action such as clicking [Search Trains] or [Pay & Book].
+4. Observe redirection and attempt to use the browser Back button to reach a protected page.","Valid logged-in session; idle duration exceeding the configured timeout","The expired session is invalidated; the user is redirected to the Login page with a 'Session expired, please log in again' message. Protected pages cannot be re-accessed via Back button without re-authentication, and any in-progress booking is not completed."
+"Non-functional, UI & Security","TC-NFR-009","Booking flow is responsive across mobile, tablet, and desktop viewports (UI/usability)","Medium","UI/Usability","Application is reachable; browser responsive/device-emulation mode is available.","1. Open the Train search page at 360x640 and complete a search (From NDLS, To HWH, select a date, Class SL).
+2. Repeat the same search and review the availability/fare and passenger forms at 768x1024.
+3. Repeat at 1366x768.
+4. At each viewport verify layout, button reachability, horizontal scrolling, and text truncation.","Viewports: 360x640 (mobile), 768x1024 (tablet), 1366x768 (desktop); Search NDLS to HWH, 12951","At all three viewports the layout reflows without broken elements, no unintended horizontal scrolling, all fields and buttons ([Search Trains], [Pay & Book]) are visible and tappable/clickable, and train list/fare data remains readable and not truncated."
+"Non-functional, UI & Security","TC-NFR-010","Key pages meet accessibility standards: keyboard navigation and labels (UI/accessibility)","Medium","UI/Usability","Login and Train search pages are available; a screen reader (NVDA/VoiceOver) and an accessibility auditing tool (e.g. axe) are available.","1. On the Login page, use only the Tab/Shift+Tab and Enter keys to move through Username, Password, Captcha, and [Login].
+2. Verify a visible focus indicator on each control.
+3. Activate the screen reader and confirm each field announces a meaningful label.
+4. Run the automated accessibility audit on the Login and Train search pages.
+5. Verify form error messages are announced by the screen reader.","Login fields (Username, Password, Captcha); Train search fields","All interactive elements are reachable and operable by keyboard in a logical order with a visible focus ring; every input has an associated programmatic label/ARIA name; images/icons have alt text; the audit reports no critical WCAG 2.1 AA violations; validation errors are announced to assistive technology."
+"Non-functional, UI & Security","TC-NFR-011","Text and interactive elements meet WCAG AA color-contrast ratios (UI/accessibility)","Low","UI/Usability","Train search and availability pages are rendered; a contrast-checking tool is available.","1. Open the availability & fare page showing statuses Available, RAC, WL, and Regret.
+2. Measure the contrast ratio of body text against its background.
+3. Measure the contrast of the [Search Trains] and [Pay & Book] button labels against the button fill.
+4. Verify availability status is not conveyed by color alone (check for text/icon).","Availability status colors: Available (green), RAC (amber), WL (red), Regret; primary buttons and body text","Normal body text and UI labels achieve at least a 4.5:1 contrast ratio and large text at least 3:1; availability status is distinguishable by text label or icon in addition to color so color-blind users can interpret it."
+"Non-functional, UI & Security","TC-NFR-012","Train search response time stays within SLA under concurrent load (performance)","Medium","Performance","A performance/load tool (e.g. JMeter) is configured against the test environment; performance SLA (e.g. 95th percentile under 3 seconds) is defined.","1. Configure the load test to run 500 concurrent users each performing a train search (MMCT to NDLS) over a 5-minute ramp-and-sustain period.
+2. Execute the test and monitor response times, throughput, and error rate.
+3. Record the average, 90th, and 95th percentile response times for the Search Trains request.
+4. Monitor server CPU/memory and HTTP error (5xx) counts during the run.","500 concurrent virtual users; From MMCT, To NDLS, Class 3A, Quota General, repeated search over 5 minutes","The Search Trains 95th-percentile response time stays within the defined SLA (e.g. under 3 seconds), the error rate remains below the agreed threshold (e.g. under 1%), no HTTP 5xx errors occur, and server resources stay within acceptable limits without crashes."
+"Non-functional, UI & Security","TC-NFR-013","Password field masks input and prevents clipboard/autocomplete exposure (UI/security)","Medium","Security","User is on the Login page.","1. Enter 'Secure@1234' into the Password field.
+2. Observe whether the characters display as masked dots/asterisks.
+3. If a show/hide toggle exists, toggle it and confirm behavior.
+4. Reload the Login page and check whether the browser offers to prefill/autocomplete the password.
+5. Inspect the rendered HTML of the password input in dev tools.","Password: Secure@1234","Password characters are masked by default; the input type is 'password'; the field does not retain or auto-expose the value after reload where sensitive; any show/hide toggle works and reverts to masked; the plaintext password is not visible in the page source."
+"Non-functional, UI & Security","TC-NFR-014","Age field enforces numeric boundary limits for passengers (boundary)","Medium","Boundary","User is on the Passenger details page with a train selected.","1. Enter Age '0' and move focus away; note validation.
+2. Repeat with '1', '120', '121', '-5', and 'abc'.
+3. Enter Age '59' and tick the Senior-citizen concession checkbox.
+4. Enter Age '65' and tick the Senior-citizen concession checkbox.","Values: 0, 1, 120, 121, -5, abc; Senior-citizen concession requires Age >= 60","Age accepts valid values within the allowed range (e.g. 1-120) and rejects 0, 121, negative, and non-numeric input with an inline error; the Senior-citizen concession is disallowed/flagged for Age 59 but accepted for Age 65, consistent with the concession age rule."
+"Non-functional, UI & Security","TC-NFR-015","Captcha must be solved correctly before login is permitted (negative/security)","Medium","Negative","User is on the Login page with a valid username and password available.","1. Enter valid Username and Password.
+2. Enter a deliberately incorrect Captcha value and click [Login].
+3. Observe the error and whether a new Captcha is generated.
+4. Enter the correct Captcha for the newly displayed challenge and click [Login].","Username: valid_user, Password: ValidPass@123, Captcha: incorrect value then correct value","With an incorrect Captcha, login is rejected with a 'Invalid captcha, please try again' message and a fresh Captcha is issued (old one invalidated); only after entering the correct Captcha with valid credentials is the user logged in successfully."
+"Gap Coverage (Additional)","TC-GAP-001","Book a multi-leg / connecting journey as linked tickets with sufficient layover","High","Positive","User is logged in; no single direct train exists for the full route on the journey date, but two connecting trains (Leg A: NDLS to BPL, Leg B: BPL to SBC) are available with a viable connection time.","1. Search a route with no direct train (From Station: NDLS, To Station: SBC, Journey Date: today+15, Class: 3A, Quota: General) and open the connecting-journey option
+2. Select Leg A (NDLS to BPL) arriving before the connection cut-off
+3. Select Leg B (BPL to SBC) departing after a safe layover (e.g. 3 hours later)
+4. Add the same passenger set to both legs and proceed to pay
+5. Complete payment via UPI and confirm","From=NDLS, To=SBC via BPL; Date=today+15; Class=3A; Quota=General; Passenger: Ravi Kumar, Age 34, Male; Payment=UPI (valid VPA ravi@okhdfc)","Both legs are booked and linked as a connecting journey; two separate PNRs are generated, each a valid 10-digit PNR; combined fare equals sum of both legs' fares; booking summary shows both legs with correct stations, dates, classes and the layover at BPL."
+"Gap Coverage (Additional)","TC-GAP-002","Reject connecting-journey booking when layover is insufficient or leg timings overlap","Medium","Negative","User is logged in; two connecting trains are listed but Leg B departs before (or too soon after) Leg A's scheduled arrival at the connecting station.","1. Open the connecting-journey option for From=HWH, To=PUNE via NGP
+2. Select Leg A arriving NGP at 14:30
+3. Attempt to select Leg B departing NGP at 14:20 (or 14:45, below the minimum connection time)
+4. Attempt to proceed to payment","From=HWH, To=PUNE via NGP; Leg A arr 14:30; Leg B dep 14:20 then 14:45; Class=SL; Quota=General","System blocks the selection with a clear message that the connection time is insufficient / legs overlap; booking cannot proceed and no PNR or payment is initiated for either leg."
+"Gap Coverage (Additional)","TC-GAP-003","Waitlisted ticket auto-upgrades to CONFIRMED with berth allotment after chart preparation","High","Positive","A booking exists in WL (e.g. WL/4 GNWL) before chart preparation; enough cancellations/release occur so the waitlist clears; chart is then prepared.","1. Note the ticket status before charting (WL/4, no berth)
+2. Trigger/await chart preparation for the train
+3. Open PNR Status for the waitlisted PNR
+4. Verify ticket status and berth
+5. Verify the user is notified of the upgrade","PNR=8402551637; pre-chart status WL/4 GNWL; expected post-chart CNF, e.g. coach B2 berth 31 (LB)","After chart preparation the PNR auto-upgrades from WL to CNF; a coach and berth number are allotted; current status reflects CNF with berth; booking history and any ticket download reflect the confirmed berth; no manual re-booking is required."
+"Gap Coverage (Additional)","TC-GAP-004","Concurrent booking of the last available seat grants it to only one user; others get RAC/WL","High","Negative","A train/class shows exactly one Available seat remaining for the selected quota and date; two users attempt to book that last seat simultaneously.","1. User A and User B both reach the payment step for the same train/class with Availability=1
+2. Both click [Pay & Book] at effectively the same moment
+3. Allow both payment attempts to complete
+4. Inspect the resulting status for each booking and the availability counter","Train 12951, Class=3A, Quota=General, Date=today+10, Availability=AVAILABLE-1 at start; User A and User B distinct accounts","Exactly one user gets the confirmed last seat (a valid PNR with CNF berth); the other user is NOT double-allotted the same seat and instead receives RAC/WL/Regret per real availability, with payment either not charged or auto-refunded; final Available count is 0 and no seat is over-sold."
+"Gap Coverage (Additional)","TC-GAP-005","IRCTC e-wallet top-up and booking paid from e-wallet balance; insufficient balance blocks payment","High","Positive","User is logged in with an active IRCTC e-wallet; wallet has a known starting balance.","1. Top up the e-wallet by a known amount via UPI and verify the new balance
+2. Create a booking whose fare is less than or equal to the wallet balance
+3. At Payment, select Payment Mode = Wallet (IRCTC e-wallet) and [Pay & Book]
+4. Verify booking confirmation and wallet balance after deduction
+5. Repeat a booking whose fare exceeds remaining balance and attempt wallet payment","Start balance Rs 500; top-up Rs 1000 (balance Rs 1500); fare Rs 1245 (success -> balance Rs 255); second fare Rs 980 (blocked)","Top-up increases the wallet balance by the exact amount; a within-balance booking is confirmed with a valid PNR and the fare is deducted exactly once (balance = prior balance minus fare); an over-balance booking is blocked with an 'insufficient wallet balance' message and no partial deduction or PNR is created."
+"Gap Coverage (Additional)","TC-GAP-006","Booking history lists past and upcoming bookings with correct status and supports filtering","Medium","Positive","User has multiple bookings: at least one upcoming CNF, one completed journey, one cancelled, and one WL.","1. Open My Bookings / Booking History
+2. Verify each booking shows PNR, train, date, class, passenger count and current status
+3. Filter by 'Upcoming' and verify only future-dated active bookings appear
+4. Filter by 'Cancelled' and verify only cancelled bookings appear
+5. Open one booking to view full details","Bookings: PNR 8402551637 (CNF, future), 2206114589 (completed), 4501237790 (cancelled), 6603348812 (WL)","All of the user's bookings are listed with accurate PNR, journey and status details; filters (Upcoming / Completed / Cancelled) correctly segment the list; cancelled and completed journeys are not shown as upcoming; opening a booking shows its full, correct detail."
+"Gap Coverage (Additional)","TC-GAP-007","Download and print the e-ticket (ERS) as PDF for a confirmed booking","Medium","Positive","User has a confirmed booking with a valid PNR.","1. Open the confirmed booking from Booking History
+2. Click Download/Print E-Ticket (ERS)
+3. Open the generated PDF
+4. Verify the ticket contents and that it is suitable for printing","PNR=8402551637; passengers: Ravi Kumar 34 M (B2/31 LB), Sita Kumar 31 F (B2/32 MB)","A valid ERS PDF is generated and downloads/opens successfully; it contains PNR, train number/name, journey date, boarding/destination, class, quota, each passenger's name/age/gender with coach and berth, fare and booking ID; layout is print-friendly and data matches the booking exactly."
+"Gap Coverage (Additional)","TC-GAP-008","Distinguish e-ticket vs i-ticket requirements during booking","Medium","Boundary","User is at the booking/delivery step where ticket delivery type can be chosen (e-ticket vs i-ticket / courier).","1. Select delivery type = i-ticket and verify a postal/mailing address becomes mandatory
+2. Attempt to confirm i-ticket without a complete address
+3. Complete the address and confirm the i-ticket booking
+4. Create another booking with delivery type = e-ticket and confirm
+5. Compare the two tickets' stated ID-proof and boarding rules","i-ticket address: 12 MG Road, Pune 411001; e-ticket (no address); both Class=SL, Quota=General, Date=today+20","i-ticket requires and validates a complete postal address (booking blocked until provided) and is marked for courier delivery; e-ticket requires no postal address but notes that valid photo ID must be carried for travel; both produce valid PNRs and the correct ticket type is reflected in confirmation and booking history."
+"Gap Coverage (Additional)","TC-GAP-009","SMS and email booking confirmation sent with PNR and journey details","Medium","Positive","User has a verified 10-digit mobile number and valid email on the account; a booking is being completed.","1. Complete a booking and successful payment
+2. Check the registered mobile for the booking SMS
+3. Check the registered email for the booking confirmation
+4. Verify the details in both messages against the booking","Mobile=9876543210, Email=ravi.kumar@example.com; PNR=8402551637","Within the expected time an SMS and an email are received; both contain the correct 10-digit PNR, train number/name, journey date, boarding and destination, class, and passenger/berth summary; amounts and PNR match the actual booking; no sensitive data such as full payment card number is exposed in the messages."
+"Gap Coverage (Additional)","TC-GAP-010","Regional language UI switch translates labels while preserving functionality","Low","UI/Usability","Application supports a language selector with at least one regional language (e.g. Hindi) besides English.","1. Switch interface language from English to Hindi
+2. Navigate Login, Train Search, Passenger Details and Payment pages
+3. Verify field labels, buttons and messages are translated and not truncated/overlapping
+4. Complete a train search and a booking in the regional language
+5. Switch back to English and verify data entered is retained","Languages: English <-> Hindi; search From=NDLS To=BCT, Date=today+5, Class=3A","All key labels, buttons, validation and status messages are correctly translated with no truncation or layout breakage; station codes/PNR/numeric data remain unchanged; search and booking work identically in the regional language; switching language back retains entered data and does not corrupt the session."
+"Gap Coverage (Additional)","TC-GAP-011","Tatkal booking window opens exactly at the configured IST time across midnight/date rollover","High","Boundary","System clock set to IST; Tatkal quota for AC (10:00 AM) selected for a journey one day ahead; test executed around the window boundary and around date rollover.","1. At 09:59:59 IST attempt to confirm an AC Tatkal booking for tomorrow's train
+2. At exactly 10:00:00 IST retry the AC Tatkal booking
+3. Separately, set the clock near 23:59 IST and confirm journey-date advances correctly at 00:00 so the one-day-advance rule targets the right date
+4. Verify behaviour for a client in a different timezone still follows IST server time","Quota=Tatkal, Class=3A, journey=today+1; boundary times 09:59:59 and 10:00:00 IST; client TZ=UTC and IST","Before 10:00:00 IST the Tatkal booking is blocked; at exactly 10:00:00 IST it is permitted; the one-day-advance eligibility and journey date are computed on server IST and roll over correctly at midnight regardless of the client's local timezone; no off-by-one-day or early-window access occurs."
+"Gap Coverage (Additional)","TC-GAP-012","Passenger personal data is masked and not exposed to unauthorized users in PNR/shared views","High","Security","A confirmed booking exists for User A with passenger PII (name, age, mobile, email); User B is a different, unauthorized user.","1. As an unauthenticated user (or User B) open the public PNR status enquiry for User A's PNR
+2. Inspect what passenger data is shown
+3. As User B, attempt to access User A's booking detail / e-ticket via direct URL or ID
+4. Inspect API/network responses for raw PII","User A PNR=8402551637 (passenger Ravi Kumar, mobile 9876543210, email ravi.kumar@example.com); User B=separate account","Public PNR enquiry exposes only non-identifying status (e.g. CNF/berth, masked or partial name) and never full mobile, email, age or booking owner PII; User B cannot view or download User A's booking details/e-ticket (authorization denied / not found); API responses do not leak unmasked PII; access is restricted to the authenticated owner."
+"Gap Coverage (Additional)","TC-GAP-013","Cancellation and refund trigger SMS/email notification with refund amount and status","Medium","Positive","User has a confirmed ticket with registered mobile and email; cancellation is permitted (before the last-4-hours cut-off).","1. Cancel the confirmed ticket and confirm the charge breakup
+2. Check the registered mobile for a cancellation SMS
+3. Check the registered email for a cancellation/refund email
+4. Verify the notified refund amount against the on-screen charge breakup
+5. After refund processing, verify a refund-status update notification","PNR=8402551637, fare Rs 1245, 3A cancelled 50+ hrs before departure; Mobile=9876543210, Email=ravi.kumar@example.com","A cancellation SMS and email are sent containing PNR, cancelled passenger(s), cancellation charge and expected refund amount matching the UI breakup; a subsequent refund-status notification reflects the actual refunded amount and original payment mode; no over- or under-stated refund figures and no sensitive payment details are leaked in the messages."

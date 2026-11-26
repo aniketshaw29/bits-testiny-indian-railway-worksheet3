@@ -1,0 +1,146 @@
+==============================================================================
+  INDIAN RAILWAY — RESERVATION UI FIELD IDENTIFICATION REPORT
+  Tool : Selenium WebDriver  |  Page : railway-reservation.html
+==============================================================================
+
+Total interactive UI elements discovered: 24
+
+[01] Username / User ID
+     tag/type   : <input> / text
+     id / name  : username  /  username
+     required   : yes   placeholder: e.g. railuser29
+
+[02] Password
+     tag/type   : <input> / password
+     id / name  : password  /  password
+     required   : yes   placeholder: Enter password
+
+[03] Captcha
+     tag/type   : <input> / text
+     id / name  : captcha  /  captcha
+     required   : yes   placeholder: Enter the text shown
+
+[04] From Station
+     tag/type   : <select> / select-one
+     id / name  : from_station  /  from_station
+     required   : yes   placeholder: -
+     options    : -- Select origin --, NDLS - New Delhi, MMCT - Mumbai Central, HWH - Howrah Jn, MAS - Chennai Central, SBC - KSR Bengaluru, SC - Secunderabad Jn
+
+[05] To Station
+     tag/type   : <select> / select-one
+     id / name  : to_station  /  to_station
+     required   : yes   placeholder: -
+     options    : -- Select destination --, NDLS - New Delhi, MMCT - Mumbai Central, HWH - Howrah Jn, MAS - Chennai Central, SBC - KSR Bengaluru, SC - Secunderabad Jn
+
+[06] Journey Date
+     tag/type   : <input> / date
+     id / name  : journey_date  /  journey_date
+     required   : yes   placeholder: -
+
+[07] Class
+     tag/type   : <select> / select-one
+     id / name  : travel_class  /  travel_class
+     required   : yes   placeholder: -
+     options    : -- Select class --, SL - Sleeper, 3A - AC 3 Tier, 2A - AC 2 Tier, 1A - AC First Class, CC - AC Chair Car, 2S - Second Sitting
+
+[08] Quota
+     tag/type   : <select> / select-one
+     id / name  : quota  /  quota
+     required   : yes   placeholder: -
+     options    : General, Tatkal, Premium Tatkal, Ladies, Senior Citizen, Lower Berth, Divyangjan (Handicapped)
+
+[09] 🔍 Search Trains
+     tag/type   : <button> / button
+     id / name  : search_trains  /  search_trains
+     required   : no   placeholder: -
+
+[10] Passenger Name
+     tag/type   : <input> / text
+     id / name  : passenger_name  /  passenger_name
+     required   : yes   placeholder: As per Govt. ID
+
+[11] Age
+     tag/type   : <input> / number
+     id / name  : passenger_age  /  passenger_age
+     required   : yes   placeholder: Years
+
+[12] Gender
+     tag/type   : <select> / select-one
+     id / name  : passenger_gender  /  passenger_gender
+     required   : yes   placeholder: -
+     options    : -- Select --, Male, Female, Transgender
+
+[13] Berth Preference
+     tag/type   : <select> / select-one
+     id / name  : berth_preference  /  berth_preference
+     required   : no   placeholder: -
+     options    : No preference, Lower, Middle, Upper, Side Lower, Side Upper
+
+[14] Nationality
+     tag/type   : <select> / select-one
+     id / name  : nationality  /  nationality
+     required   : no   placeholder: -
+     options    : Indian, Other
+
+[15] -
+     tag/type   : <input> / checkbox
+     id / name  : senior_concession  /  senior_concession
+     required   : no   placeholder: -
+
+[16] Mobile Number
+     tag/type   : <input> / tel
+     id / name  : mobile_number  /  mobile_number
+     required   : yes   placeholder: 10-digit mobile
+
+[17] Email
+     tag/type   : <input> / email
+     id / name  : email  /  email
+     required   : no   placeholder: you@example.com
+
+[18] -
+     tag/type   : <input> / radio
+     id / name  : pay_upi  /  payment_mode
+     required   : no   placeholder: -
+
+[19] -
+     tag/type   : <input> / radio
+     id / name  : pay_card  /  payment_mode
+     required   : no   placeholder: -
+
+[20] -
+     tag/type   : <input> / radio
+     id / name  : pay_netbanking  /  payment_mode
+     required   : no   placeholder: -
+
+[21] -
+     tag/type   : <input> / radio
+     id / name  : pay_wallet  /  payment_mode
+     required   : no   placeholder: -
+
+[22] 💳 Pay & Book Ticket
+     tag/type   : <button> / submit
+     id / name  : pay_book  /  pay_book
+     required   : no   placeholder: -
+
+[23] PNR Number
+     tag/type   : <input> / text
+     id / name  : pnr_number  /  pnr_number
+     required   : no   placeholder: 10-digit PNR
+
+[24] Check Status
+     tag/type   : <button> / button
+     id / name  : check_pnr  /  check_pnr
+     required   : no   placeholder: -
+
+------------------------------------------------------------------------------
+  LOCATOR STRATEGY DEMONSTRATION (the 4 ways to identify a field)
+------------------------------------------------------------------------------
+By.ID           -> 'username'           found: <input>
+By.NAME         -> 'password'           found: <input>
+By.CSS_SELECTOR -> 'select#from_station' found: <select>
+By.XPATH        -> button search_trains   found: <button> text='🔍 Search Trains'
+By.XPATH (group)-> payment_mode radios    found: 4 options
+
+==============================================================================
+  RESULT: 24 UI fields successfully identified on the page.
+==============================================================================

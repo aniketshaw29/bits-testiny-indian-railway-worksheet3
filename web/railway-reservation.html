@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<!--
+  Indian Railway — Online Reservation (practice page)
+  BITS Software Testing Methodology · Worksheet-3 (Testiny)
+
+  A self-contained, offline page that models the UI fields of an IRCTC-style
+  railway reservation system. Every field carries a stable id + name + label so
+  that the Selenium script in ../src/identify_ui_fields.py can locate it.
+  No network, no backend — safe to open directly in a browser.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indian Railway — Online Reservation</title>
+  <style>
+    :root { --rail-blue:#15317e; --rail-orange:#f26522; }
+    * { box-sizing: border-box; }
+    body { font-family: "Segoe UI", Arial, sans-serif; margin:0; background:#eef2f9; color:#1b2330; }
+    header { background:var(--rail-blue); color:#fff; padding:14px 22px; display:flex; align-items:center; gap:12px; }
+    header .logo { font-size:22px; font-weight:700; letter-spacing:.5px; }
+    header .tag { color:#ffd27f; font-size:13px; }
+    main { max-width:920px; margin:22px auto; padding:0 16px 48px; }
+    fieldset { background:#fff; border:1px solid #d6deec; border-radius:10px; margin:0 0 20px; padding:16px 18px; }
+    legend { color:var(--rail-blue); font-weight:700; padding:0 8px; font-size:15px; }
+    .row { display:flex; flex-wrap:wrap; gap:16px; }
+    .field { flex:1 1 220px; display:flex; flex-direction:column; margin-bottom:12px; }
+    label { font-size:13px; font-weight:600; margin-bottom:5px; }
+    label .req { color:#d6392b; }
+    input, select { padding:9px 10px; border:1px solid #b9c4d8; border-radius:6px; font-size:14px; }
+    .inline { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    .inline label { font-weight:500; display:flex; align-items:center; gap:6px; }
+    button { background:var(--rail-orange); color:#fff; border:0; border-radius:6px; padding:11px 22px; font-size:15px; font-weight:600; cursor:pointer; }
+    button.secondary { background:var(--rail-blue); }
+    .hint { font-size:12px; color:#6b7686; margin-top:4px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo">🚆 Indian Railway</span>
+    <span class="tag">Online Passenger Reservation System — practice build</span>
+  </header>
+
+  <main>
+    <form id="reservationForm" name="reservationForm" autocomplete="off">
+
+      <!-- 1. LOGIN -->
+      <fieldset id="section_login">
+        <legend>1. Passenger Login</legend>
+        <div class="row">
+          <div class="field">
+            <label for="username">Username / User ID <span class="req">*</span></label>
+            <input type="text" id="username" name="username" placeholder="e.g. railuser29" maxlength="35" required />
+          </div>
+          <div class="field">
+            <label for="password">Password <span class="req">*</span></label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required />
+          </div>
+          <div class="field">
+            <label for="captcha">Captcha <span class="req">*</span></label>
+            <input type="text" id="captcha" name="captcha" placeholder="Enter the text shown" maxlength="8" required />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 2. JOURNEY / TRAIN SEARCH -->
+      <fieldset id="section_search">
+        <legend>2. Plan My Journey</legend>
+        <div class="row">
+          <div class="field">
+            <label for="from_station">From Station <span class="req">*</span></label>
+            <select id="from_station" name="from_station" required>
+              <option value="">-- Select origin --</option>
+              <option value="NDLS">NDLS - New Delhi</option>
+              <option value="MMCT">MMCT - Mumbai Central</option>
+              <option value="HWH">HWH - Howrah Jn</option>
+              <option value="MAS">MAS - Chennai Central</option>
+              <option value="SBC">SBC - KSR Bengaluru</option>
+              <option value="SC">SC - Secunderabad Jn</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="to_station">To Station <span class="req">*</span></label>
+            <select id="to_station" name="to_station" required>
+              <option value="">-- Select destination --</option>
+              <option value="NDLS">NDLS - New Delhi</option>
+              <option value="MMCT">MMCT - Mumbai Central</option>
+              <option value="HWH">HWH - Howrah Jn</option>
+              <option value="MAS">MAS - Chennai Central</option>
+              <option value="SBC">SBC - KSR Bengaluru</option>
+              <option value="SC">SC - Secunderabad Jn</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="journey_date">Journey Date <span class="req">*</span></label>
+            <input type="date" id="journey_date" name="journey_date" required />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="travel_class">Class <span class="req">*</span></label>
+            <select id="travel_class" name="travel_class" required>
+              <option value="">-- Select class --</option>
+              <option value="SL">SL - Sleeper</option>
+              <option value="3A">3A - AC 3 Tier</option>
+              <option value="2A">2A - AC 2 Tier</option>
+              <option value="1A">1A - AC First Class</option>
+              <option value="CC">CC - AC Chair Car</option>
+              <option value="2S">2S - Second Sitting</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quota">Quota <span class="req">*</span></label>
+            <select id="quota" name="quota" required>
+              <option value="GN">General</option>
+              <option value="TQ">Tatkal</option>
+              <option value="PT">Premium Tatkal</option>
+              <option value="LD">Ladies</option>
+              <option value="SS">Senior Citizen</option>
+              <option value="LB">Lower Berth</option>
+              <option value="HP">Divyangjan (Handicapped)</option>
+            </select>
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="button" id="search_trains" name="search_trains">🔍 Search Trains</button>
+          </div>
+        </div>
+        <div class="hint">Advance Reservation Period (ARP) is 120 days (journey date excluded).</div>
+      </fieldset>
+
+      <!-- 3. PASSENGER DETAILS -->
+      <fieldset id="section_passenger">
+        <legend>3. Passenger Details</legend>
+        <div class="row">
+          <div class="field">
+            <label for="passenger_name">Passenger Name <span class="req">*</span></label>
+            <input type="text" id="passenger_name" name="passenger_name" placeholder="As per Govt. ID" maxlength="16" required />
+          </div>
+          <div class="field">
+            <label for="passenger_age">Age <span class="req">*</span></label>
+            <input type="number" id="passenger_age" name="passenger_age" min="1" max="125" placeholder="Years" required />
+          </div>
+          <div class="field">
+            <label for="passenger_gender">Gender <span class="req">*</span></label>
+            <select id="passenger_gender" name="passenger_gender" required>
+              <option value="">-- Select --</option>
+              <option value="M">Male</option>
+              <option value="F">Female</option>
+              <option value="T">Transgender</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="berth_preference">Berth Preference</label>
+            <select id="berth_preference" name="berth_preference">
+              <option value="">No preference</option>
+              <option value="LB">Lower</option>
+              <option value="MB">Middle</option>
+              <option value="UB">Upper</option>
+              <option value="SL">Side Lower</option>
+              <option value="SU">Side Upper</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nationality">Nationality</label>
+            <select id="nationality" name="nationality">
+              <option value="IN">Indian</option>
+              <option value="OT">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Concession</label>
+            <div class="inline" style="margin-top:6px;">
+              <label><input type="checkbox" id="senior_concession" name="senior_concession" value="yes" /> Senior-citizen concession</label>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="mobile_number">Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="mobile_number" name="mobile_number" placeholder="10-digit mobile" pattern="[6-9][0-9]{9}" maxlength="10" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 4. PAYMENT -->
+      <fieldset id="section_payment">
+        <legend>4. Payment</legend>
+        <div class="field">
+          <label>Payment Mode <span class="req">*</span></label>
+          <div class="inline" id="payment_mode_group" style="margin-top:6px;">
+            <label><input type="radio" name="payment_mode" id="pay_upi" value="UPI" /> UPI</label>
+            <label><input type="radio" name="payment_mode" id="pay_card" value="CARD" /> Credit / Debit Card</label>
+            <label><input type="radio" name="payment_mode" id="pay_netbanking" value="NETBANKING" /> Net Banking</label>
+            <label><input type="radio" name="payment_mode" id="pay_wallet" value="WALLET" /> IRCTC Wallet</label>
+          </div>
+        </div>
+        <div class="row" style="margin-top:8px;">
+          <button type="submit" id="pay_book" name="pay_book">💳 Pay &amp; Book Ticket</button>
+        </div>
+      </fieldset>
+
+      <!-- 5. PNR / ENQUIRY -->
+      <fieldset id="section_pnr">
+        <legend>5. PNR Status Enquiry</legend>
+        <div class="row">
+          <div class="field">
+            <label for="pnr_number">PNR Number</label>
+            <input type="text" id="pnr_number" name="pnr_number" placeholder="10-digit PNR" pattern="[0-9]{10}" maxlength="10" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="button" class="secondary" id="check_pnr" name="check_pnr">Check Status</button>
+          </div>
+        </div>
+      </fieldset>
+
+    </form>
+  </main>
+</body>
+</html>
